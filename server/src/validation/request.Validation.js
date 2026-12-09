@@ -59,7 +59,7 @@ const statusList = Joi.string()
   });
 
 export const requestsQuerySchema = Joi.object({
-  ...paginationQuery(["created_at", "updated_at", "priority", "status"], "created_at"),
+  ...paginationQuery(["created_at", "updated_at", "priority", "status", "workflow"], "created_at"),
   status: statusList,
   priority: Joi.string().valid("low", "medium", "high"),
   crop_id: Joi.number().integer().positive(),

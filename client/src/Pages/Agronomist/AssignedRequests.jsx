@@ -19,7 +19,7 @@ const columns = [titleColumn, farmerColumn, statusColumn, priorityColumn, create
 
 function AssignedRequests() {
   const navigate = useNavigate();
-  const table = useTableQuery({ filters: ["status", "priority"], sort: "priority", order: "desc" });
+  const table = useTableQuery({ filters: ["status", "priority"], sort: "workflow", order: "asc" });
   const { query } = table;
 
   const fetchRequests = useCallback(() => getRequests(query), [query]);
