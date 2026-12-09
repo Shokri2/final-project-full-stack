@@ -109,6 +109,195 @@ final-project-full-stack/
 
 ## Database
 
+### ERD
+
+The full entity relationship diagram (also available as an image: [docs/erd.png](docs/erd.png), source: [docs/erd.mmd](docs/erd.mmd)):
+
+```mermaid
+erDiagram
+    users ||--o{ consultation_requests : "submits (farmer)"
+    users |o--o{ consultation_requests : "answers (agronomist)"
+    users ||--o{ agronomist_specialties : "has"
+    categories ||--o{ agronomist_specialties : "covered by"
+    categories ||--o{ crops : "groups"
+    crops ||--o{ crop_growth_stages : "has"
+    crops ||--o{ consultation_requests : "is about"
+    consultation_requests ||--o{ request_status_history : "tracks"
+    consultation_requests ||--o{ request_attachments : "has"
+    consultation_requests |o--o| feedback : "reviewed in"
+    users ||--o{ feedback : "writes"
+    crops |o--o{ feedback : "reviewed in"
+    users |o--o{ feedback : "moderates"
+    users |o--o{ request_status_history : "changes"
+    users |o--o{ request_attachments : "uploads"
+    users ||--o{ email_verification_tokens : "verifies with"
+    users ||--o{ refresh_token_sessions : "signs in with"
+    users |o--o{ activity_logs : "performs"
+    users ||--o{ categories : "creates"
+    users |o--o{ crops : "creates / updates"
+
+    users {
+        int id PK
+        varchar name
+        varchar email UK "lowercase"
+        varchar hashed_password
+        text role "user | agronomist | admin"
+        varchar phone
+        text avatar
+        boolean is_active
+        timestamptz email_verified_at
+        timestamptz last_login_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    categories {
+        int id PK
+        varchar name UK
+        varchar description
+        varchar image
+        int created_by FK
+        int updated_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    crops {
+        int id PK
+        int category_id FK
+        varchar name UK
+        varchar name_ar
+        text image
+        text description
+        text water_needs
+        numeric temperature_min
+        numeric temperature_max
+        varchar sunlight
+        varchar soil_type
+        int growth_duration_days
+        boolean is_active
+        int created_by FK
+        int updated_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    crop_growth_stages {
+        int id PK
+        int crop_id FK
+        varchar name
+        varchar name_ar
+        int stage_order "unique per crop"
+        int duration_days
+        text tips
+    }
+
+    agronomist_specialties {
+        int agronomist_id PK, FK
+        int category_id PK, FK
+        timestamptz created_at
+    }
+
+    consultation_requests {
+        int id PK
+        int user_id FK "farmer"
+        int crop_id FK
+        int agronomist_id FK "nullable"
+        varchar title
+        text description
+        varchar farm_location
+        numeric field_area_m2
+        varchar priority "low | medium | high"
+        varchar status "pending ... closed"
+        text agronomist_response
+        text rejection_reason
+        timestamptz assigned_at
+        timestamptz answered_at
+        timestamptz closed_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    request_status_history {
+        bigint id PK
+        int request_id FK
+        varchar from_status
+        varchar to_status
+        int changed_by FK
+        text note
+        timestamptz created_at
+    }
+
+    request_attachments {
+        int id PK
+        int request_id FK
+        int uploaded_by FK
+        varchar file_url
+        varchar storage_key
+        varchar original_name
+        varchar mime_type "jpeg | png | webp"
+        int size_bytes "max 5 MB"
+        timestamptz created_at
+    }
+
+    feedback {
+        int id PK
+        int user_id FK "author"
+        int crop_id FK "nullable"
+        int request_id FK, UK "nullable, one review per request"
+        smallint rating "1 to 5"
+        text comment
+        varchar status "pending | approved | rejected"
+        int reviewed_by FK
+        timestamptz reviewed_at
+        text rejection_reason
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    email_verification_tokens {
+        int id PK
+        int user_id FK
+        varchar token_hash UK
+        timestamptz expires_at
+        timestamptz used_at
+        timestamptz created_at
+    }
+
+    refresh_token_sessions {
+        bigint id PK
+        int user_id FK
+        varchar token_hash UK
+        timestamptz expires_at
+        timestamptz revoked_at
+        varchar replaced_by_token_hash
+        timestamptz created_at
+    }
+
+    activity_logs {
+        bigint id PK
+        int user_id FK
+        varchar action
+        varchar entity_type
+        int entity_id
+        jsonb details
+        varchar ip_address
+        timestamptz created_at
+    }
+
+    contact_messages {
+        int id PK
+        varchar name
+        varchar email
+        varchar subject
+        text message
+        varchar status "new | read | archived"
+        timestamptz created_at
+    }
+```
+
+### Tables
+
 Main tables and relationships:
 
 | Table | Purpose | Relationships |
@@ -227,9 +416,27 @@ Base URL: `/api`. All list endpoints accept `page`, `limit`, `search`, `sort` an
 Some public pages describe smart irrigation, field sensors and an agricultural robot. These are the **next phase** of the project: connecting a real robot and sensors to feed live soil, climate and irrigation data into the platform. They are not part of the current release.
 
 ## Deployment
-Deployment URLs will be added here:
 
-- Frontend: _coming soon_
-- Backend API: _coming soon_
-- Database: _coming soon_
+The application is deployed on Render.
 
+| Part | URL | Hosting |
+|---|---|---|
+| Frontend | https://al-hasad-gate.onrender.com | Render static site |
+| Backend API | https://al-hasad-gate-api.onrender.com/api | Render web service (health check: `/health`) |
+| Database | PostgreSQL | Hosted PostgreSQL, connected through `DATABASE_URL` |
+
+**Environment variables** (names only, values are set in the Render dashboard):
+
+- Backend: `PORT`, `NODE_ENV`, `CLIENT_URL`, `DATABASE_URL`, `ACCESS_JWT_SECRET`, `REFRESH_JWT_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`
+- Frontend: `VITE_API_URL` (points to the backend API URL above)
+
+**Deploying a new version**
+
+1. Push to `main`; Render rebuilds both services.
+2. Run the migrations against the production database: `npm run migrate:up` in `server/`.
+3. Open the frontend, sign in with a test account and check the dashboard loads.
+
+**Known limitations of the free tier**
+
+- The backend sleeps when idle, so the first request can take up to a minute.
+- Uploaded request photos are saved on the server's disk. Render's free tier does not keep that disk between restarts, so uploaded photos can disappear after a redeploy or restart. The file references stay in PostgreSQL. Moving uploads to persistent storage (for example a Render disk or an object storage service) is the next step for production.
