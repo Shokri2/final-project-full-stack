@@ -2,6 +2,7 @@ import { Box, Link as MuiLink, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 import StatusChip from "../Common/StatusChip";
 import { timeAgo } from "../../utils/format";
+import { historyStepLabel } from "../Requests/requestOptions";
 
 function RequestUpdatesFeed({ updates = [], basePath }) {
   if (updates.length === 0) {
@@ -28,7 +29,7 @@ function RequestUpdatesFeed({ updates = [], basePath }) {
               {update.request_title}
             </MuiLink>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.5, flexWrap: "wrap" }} useFlexGap>
-              <StatusChip status={update.to_status} />
+              <StatusChip status={update.to_status} label={historyStepLabel(update) ?? undefined} />
               <Typography variant="caption" sx={{ color: "text.secondary" }}>
                 by {update.changed_by_name ?? "System"} · {timeAgo(update.created_at)}
               </Typography>

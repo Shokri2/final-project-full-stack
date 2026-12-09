@@ -62,6 +62,7 @@ function AgronomistRequestDetails() {
   return (
     <>
       <RequestDetailsLayout
+        viewer="agronomist"
         request={request}
         showFarmer
         breadcrumbs={[{ label: "Assigned requests", to: "/agronomist/requests" }, { label: `Request #${request.id}` }]}

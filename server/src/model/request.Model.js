@@ -6,6 +6,12 @@ const requestSortColumns = {
   updated_at: "r.updated_at",
   priority: "CASE r.priority WHEN 'high' THEN 3 WHEN 'medium' THEN 2 ELSE 1 END",
   status: "r.status",
+  // Open work first (in progress, assigned, pending), then answered, then finished;
+  // within each group, higher priority first.
+  workflow: `(CASE r.status
+               WHEN 'in_progress' THEN 0 WHEN 'assigned' THEN 1 WHEN 'pending' THEN 2
+               WHEN 'answered' THEN 3 ELSE 4 END) * 10
+             + CASE r.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END`,
 };
 
 export const createRequest = async (client, request) => {

@@ -2,6 +2,7 @@ import { Box, Paper, Stack, Typography } from "@mui/material";
 import StatusChip from "../Common/StatusChip";
 import { formatDateTime } from "../../utils/format";
 import { ROLE_LABELS } from "../../utils/roles";
+import { historyStepLabel } from "./requestOptions";
 
 function RequestTimeline({ history = [] }) {
   return (
@@ -27,7 +28,7 @@ function RequestTimeline({ history = [] }) {
             </Box>
             <Box sx={{ pb: 2.5, minWidth: 0 }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }} useFlexGap>
-                <StatusChip status={entry.to_status} />
+                <StatusChip status={entry.to_status} label={historyStepLabel(entry) ?? undefined} />
                 <Typography variant="caption" sx={{ color: "text.secondary" }}>
                   {formatDateTime(entry.created_at)}
                 </Typography>

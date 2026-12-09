@@ -34,7 +34,11 @@ function UserDashboard() {
     <>
       <PageHeader
         title={`Welcome back, ${account.name.split(" ")[0]}`}
-        subtitle="Here is what is happening with your consultations."
+        subtitle={
+          requests.total === 0
+            ? "You haven't sent a request yet."
+            : `You've sent ${requests.total} ${requests.total === 1 ? "request" : "requests"}. Here is where they stand.`
+        }
         actions={
           <Button component={Link} to="/user/requests/new" variant="contained" startIcon={<AddIcon />}>
             New request
@@ -58,13 +62,10 @@ function UserDashboard() {
 
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
         <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-          <StatCard title="Total requests" value={requests.total} icon={<AssignmentOutlinedIcon />} onClick={() => goToRequests()} />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
           <StatCard
             title="Waiting"
             value={requests.pending + requests.assigned}
-            helper={`${requests.pending} pending · ${requests.assigned} assigned`}
+            helper={`${requests.pending} not assigned yet · ${requests.assigned} assigned`}
             icon={<HourglassEmptyOutlinedIcon />}
             color="warning.main"
             onClick={() => goToRequests("pending,assigned")}
@@ -74,6 +75,7 @@ function UserDashboard() {
           <StatCard
             title="In progress"
             value={requests.in_progress}
+            helper="An agronomist is working on it"
             icon={<EngineeringOutlinedIcon />}
             color="info.main"
             onClick={() => goToRequests("in_progress")}
@@ -82,11 +84,28 @@ function UserDashboard() {
         <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
           <StatCard
             title="Answered"
-            value={requests.answered + requests.closed}
-            helper={`${requests.answered} open · ${requests.closed} closed`}
+            value={requests.answered}
+            helper="Close it once your problem is solved"
             icon={<TaskAltOutlinedIcon />}
             color="success.main"
-            onClick={() => goToRequests("answered,closed")}
+            onClick={() => goToRequests("answered")}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+          <StatCard
+            title="Finished"
+            value={requests.closed + requests.rejected + requests.cancelled}
+            helper={
+              [
+                requests.closed && `${requests.closed} closed`,
+                requests.rejected && `${requests.rejected} rejected`,
+                requests.cancelled && `${requests.cancelled} cancelled`,
+              ]
+                .filter(Boolean)
+                .join(" · ") || "Nothing finished yet"
+            }
+            icon={<AssignmentOutlinedIcon />}
+            onClick={() => goToRequests("closed,rejected,cancelled")}
           />
         </Grid>
       </Grid>
