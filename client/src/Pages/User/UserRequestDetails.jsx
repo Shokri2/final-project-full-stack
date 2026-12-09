@@ -92,7 +92,7 @@ function UserRequestDetails() {
       )}
       {request.status === "answered" && (
         <Button variant="contained" startIcon={<TaskAltOutlinedIcon />} onClick={() => setDialog("close")}>
-          Mark as resolved
+          Close request
         </Button>
       )}
     </>
@@ -101,6 +101,7 @@ function UserRequestDetails() {
   return (
     <>
       <RequestDetailsLayout
+        viewer="farmer"
         request={request}
         breadcrumbs={[{ label: "My requests", to: "/user/requests" }, { label: `Request #${request.id}` }]}
         actions={canEdit || request.status === "answered" ? actions : null}
@@ -139,9 +140,9 @@ function UserRequestDetails() {
       />
       <ConfirmDialog
         open={dialog === "close"}
-        title="Mark as resolved?"
+        title="Close this request?"
         message="Close this consultation once the agronomist's answer solved your problem. You can still leave a review afterwards."
-        confirmText="Mark as resolved"
+        confirmText="Close request"
         loading={pending}
         onConfirm={() => changeStatus("close")}
         onClose={closeDialog}

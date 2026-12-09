@@ -7,7 +7,7 @@ import RequestImages from "./RequestImages";
 import RequestTimeline from "./RequestTimeline";
 import { STATUS_DESCRIPTIONS } from "./requestOptions";
 
-function RequestDetailsLayout({ request, breadcrumbs, actions, imagesAction, onDeleteImage, showFarmer, children }) {
+function RequestDetailsLayout({ request, viewer = "farmer", breadcrumbs, actions, imagesAction, onDeleteImage, showFarmer, children }) {
   return (
     <>
       <PageHeader title={request.title} breadcrumbs={breadcrumbs} />
@@ -18,7 +18,7 @@ function RequestDetailsLayout({ request, breadcrumbs, actions, imagesAction, onD
       >
         <StatusChip status={request.status} size="medium" />
         <Typography sx={{ color: "text.secondary", flex: 1, minWidth: 200 }}>
-          {STATUS_DESCRIPTIONS[request.status]}
+          {STATUS_DESCRIPTIONS[viewer]?.[request.status]}
         </Typography>
         {actions && (
           <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>

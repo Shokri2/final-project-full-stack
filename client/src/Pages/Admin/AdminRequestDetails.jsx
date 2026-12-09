@@ -46,6 +46,7 @@ function AdminRequestDetails() {
   return (
     <>
       <RequestDetailsLayout
+        viewer="admin"
         request={request}
         showFarmer
         breadcrumbs={[{ label: "Requests", to: "/admin/requests" }, { label: `Request #${request.id}` }]}
