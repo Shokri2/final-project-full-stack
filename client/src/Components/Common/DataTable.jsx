@@ -37,7 +37,7 @@ function MobileRows({ columns, rows, getRowId, onRowClick }) {
             {columns.map((column) => (
               <Box key={column.field} sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
                 {column.headerName && (
-                  <Typography color="text.secondary" fontSize={13} fontWeight={600} sx={{ flexShrink: 0 }}>
+                  <Typography sx={{ color: "text.secondary", fontSize: 13, fontWeight: 600, flexShrink: 0 }}>
                     {column.headerName}
                   </Typography>
                 )}

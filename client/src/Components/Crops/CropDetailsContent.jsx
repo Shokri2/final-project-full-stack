@@ -15,11 +15,11 @@ import { getCropDetails } from "../../api/cropsApi";
 function Section({ title, subtitle, children }) {
   return (
     <Box component="section" sx={{ mt: 5 }}>
-      <Typography variant="h5" fontWeight={800}>
+      <Typography variant="h5" sx={{ fontWeight: 800 }}>
         {title}
       </Typography>
       {subtitle && (
-        <Typography color="text.secondary" sx={{ mb: 2 }}>
+        <Typography sx={{ color: "text.secondary", mb: 2 }}>
           {subtitle}
         </Typography>
       )}
@@ -81,7 +81,7 @@ function CropDetailsContent({ cropId, backTo, inDashboard }) {
 
       <Container maxWidth="lg" disableGutters={inDashboard} sx={{ pb: { xs: 5, md: 8 } }}>
         {crop.description && (
-          <Typography sx={{ mt: 4, fontSize: 18, lineHeight: 1.8, maxWidth: 820 }} color="text.secondary">
+          <Typography sx={{ color: "text.secondary", mt: 4, fontSize: 18, lineHeight: 1.8, maxWidth: 820 }}>
             {crop.description}
           </Typography>
         )}

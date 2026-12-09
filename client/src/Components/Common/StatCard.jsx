@@ -5,14 +5,14 @@ function StatCard({ title, value, icon, color = "primary.main", helper, onClick 
     <CardContent sx={{ p: 2.5 }}>
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
         <Box>
-          <Typography color="text.secondary" fontWeight={600} fontSize={14}>
+          <Typography sx={{ color: "text.secondary", fontWeight: 600, fontSize: 14 }}>
             {title}
           </Typography>
-          <Typography variant="h4" fontWeight={800} sx={{ mt: 0.5 }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, mt: 0.5 }}>
             {value ?? 0}
           </Typography>
           {helper && (
-            <Typography color="text.secondary" fontSize={13} sx={{ mt: 0.5 }}>
+            <Typography sx={{ color: "text.secondary", fontSize: 13, mt: 0.5 }}>
               {helper}
             </Typography>
           )}

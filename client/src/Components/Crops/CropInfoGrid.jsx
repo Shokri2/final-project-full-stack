@@ -26,10 +26,10 @@ function InfoTile({ icon, label, value }) {
         {icon}
       </Box>
       <Box sx={{ minWidth: 0 }}>
-        <Typography variant="body2" color="text.secondary" fontWeight={600}>
+        <Typography variant="body2" sx={{ color: "text.secondary", fontWeight: 600 }}>
           {label}
         </Typography>
-        <Typography fontWeight={700} sx={{ mt: 0.25 }}>
+        <Typography sx={{ fontWeight: 700, mt: 0.25 }}>
           {value || "Not specified"}
         </Typography>
       </Box>

@@ -27,13 +27,13 @@ function UserMenu({ basePath }) {
       </IconButton>
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
         <Box sx={{ px: 2, py: 1, maxWidth: 260 }}>
-          <Typography fontWeight={700} noWrap>
+          <Typography noWrap sx={{ fontWeight: 700 }}>
             {currentUser?.name}
           </Typography>
-          <Typography fontSize={13} color="text.secondary" noWrap>
+          <Typography noWrap sx={{ fontSize: 13, color: "text.secondary" }}>
             {currentUser?.email}
           </Typography>
-          <Typography fontSize={12} color="primary.main" fontWeight={700}>
+          <Typography sx={{ fontSize: 12, color: "primary.main", fontWeight: 700 }}>
             {ROLE_LABELS[currentUser?.role]}
           </Typography>
         </Box>

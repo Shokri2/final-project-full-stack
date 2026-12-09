@@ -1,55 +1,87 @@
-import { Avatar, Box, Card, CardContent, Chip, Divider, Stack, Typography } from "@mui/material";
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import { Avatar, Box, Chip, Stack, Typography } from "@mui/material";
 import { assetUrl } from "../../api";
 import { ROLE_LABELS } from "../../utils/roles";
 import { formatDate, formatDateTime } from "../../utils/format";
 
-function InfoRow({ label, value }) {
+function Fact({ label, value }) {
   return (
-    <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-      <Typography color="text.secondary" fontSize={14}>
-        {label}
-      </Typography>
-      <Typography fontSize={14} fontWeight={600} sx={{ textAlign: "right", wordBreak: "break-word" }}>
-        {value}
-      </Typography>
+    <Box sx={{ minWidth: 0 }}>
+      <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{label}</Typography>
+      <Typography sx={{ fontSize: 15, fontWeight: 700, mt: 0.25, wordBreak: "break-word" }}>{value}</Typography>
     </Box>
   );
 }
 
 function ProfileSummaryCard({ user }) {
   return (
-    <Card elevation={0} sx={{ border: 1, borderColor: "divider", borderRadius: 3, height: "100%" }}>
-      <CardContent sx={{ p: 3 }}>
-        <Stack sx={{ alignItems: "center", textAlign: "center" }} spacing={1.5}>
-          <Avatar src={assetUrl(user.avatar)} sx={{ width: 88, height: 88, fontSize: 36, bgcolor: "primary.main" }}>
+    <Box
+      sx={{
+        position: "relative",
+        overflow: "hidden",
+        borderRadius: 4,
+        border: 1,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+        color: "text.primary",
+        px: { xs: 2.5, sm: 4 },
+        py: { xs: 3, sm: 3.5 },
+      }}
+    >
+      <Stack
+        direction={{ xs: "column", md: "row" }}
+        spacing={{ xs: 3, md: 4 }}
+        sx={{ position: "relative", alignItems: { md: "center" }, justifyContent: "space-between" }}
+      >
+        <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", minWidth: 0 }}>
+          <Avatar
+            src={assetUrl(user.avatar)}
+            sx={{
+              width: { xs: 72, sm: 88 },
+              height: { xs: 72, sm: 88 },
+              fontSize: 34,
+              fontWeight: 800,
+              bgcolor: "#D9F36A",
+              color: "#183D2A",
+              boxShadow: "0 0 0 4px rgba(36,107,61,0.15)",
+            }}
+          >
             {user.name?.[0]?.toUpperCase()}
           </Avatar>
-          <Box>
-            <Typography variant="h6" fontWeight={800}>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography component="h1" sx={{ fontSize: { xs: 24, sm: 30 }, fontWeight: 800, lineHeight: 1.15 }}>
               {user.name}
             </Typography>
-            <Typography color="text.secondary" sx={{ wordBreak: "break-all" }}>
-              {user.email}
-            </Typography>
+            <Typography sx={{ color: "text.secondary", wordBreak: "break-all", mt: 0.25 }}>{user.email}</Typography>
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", mt: 1.5 }}>
+              <Chip
+                label={ROLE_LABELS[user.role]}
+                size="small"
+                sx={{ bgcolor: "#D9F36A", color: "#183D2A", fontWeight: 800 }}
+              />
+            </Stack>
           </Box>
-          <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", justifyContent: "center" }} useFlexGap>
-            <Chip label={ROLE_LABELS[user.role]} color="primary" size="small" />
-            {user.email_verified && (
-              <Chip icon={<VerifiedOutlinedIcon />} label="Email verified" color="success" size="small" variant="outlined" />
-            )}
-          </Stack>
         </Stack>
 
-        <Divider sx={{ my: 3 }} />
-
-        <Stack spacing={1.5}>
-          <InfoRow label="Phone" value={user.phone || "Not added"} />
-          <InfoRow label="Member since" value={formatDate(user.created_at)} />
-          <InfoRow label="Last login" value={formatDateTime(user.last_login_at)} />
-        </Stack>
-      </CardContent>
-    </Card>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, auto)" },
+            columnGap: { xs: 2, sm: 4 },
+            rowGap: 2,
+            pt: { xs: 2.5, md: 0 },
+            pl: { md: 4 },
+            borderTop: { xs: 1, md: 0 },
+            borderLeft: { xs: 0, md: 1 },
+            borderTopColor: "divider",
+            borderLeftColor: "divider",
+          }}
+        >
+          <Fact label="Phone" value={user.phone || "Not added"} />
+          <Fact label="Member since" value={formatDate(user.created_at)} />
+          <Fact label="Last login" value={formatDateTime(user.last_login_at)} />
+        </Box>
+      </Stack>
+    </Box>
   );
 }
 

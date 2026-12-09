@@ -70,7 +70,7 @@ function RequestForm({ control, crops, cropsLoading, disabled }) {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box>
-          <Typography fontWeight={700} sx={{ mb: 1 }}>
+          <Typography sx={{ fontWeight: 700, mb: 1 }}>
             Photos
           </Typography>
         </Box>

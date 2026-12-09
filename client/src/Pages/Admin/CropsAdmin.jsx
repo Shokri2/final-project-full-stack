@@ -45,8 +45,8 @@ function CropsAdmin() {
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
             <Avatar variant="rounded" src={getCropImage(row)} sx={{ width: 44, height: 44 }} />
             <Box>
-              <Typography fontWeight={700}>{row.name}</Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography sx={{ fontWeight: 700 }}>{row.name}</Typography>
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {row.name_ar}
               </Typography>
             </Box>

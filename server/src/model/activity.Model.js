@@ -15,6 +15,10 @@ export const getActivities = async (filters) => {
     builder.add("a.action = ?", filters.action);
   }
 
+  if (filters.hide_logins) {
+    builder.add("a.action <> ?", "USER_LOGGED_IN");
+  }
+
   if (filters.entity_type) {
     builder.add("a.entity_type = ?", filters.entity_type);
   }

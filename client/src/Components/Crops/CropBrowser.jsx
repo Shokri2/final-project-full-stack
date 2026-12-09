@@ -72,7 +72,7 @@ function CropBrowser({ detailsPath }) {
 
       {!crops.loading && !crops.error && list.length > 0 && (
         <>
-          <Typography color="text.secondary" sx={{ mb: 2 }}>
+          <Typography sx={{ color: "text.secondary", mb: 2 }}>
             Showing {list.length} of {pagination.total} crops
           </Typography>
           <Box sx={gridSx}>

@@ -62,10 +62,10 @@ function ContactMessages() {
         headerName: "From",
         render: (row) => (
           <Box sx={{ maxWidth: 220 }}>
-            <Typography fontWeight={row.status === "new" ? 800 : 600} noWrap>
+            <Typography noWrap sx={{ fontWeight: row.status === "new" ? 800 : 600 }}>
               {row.name}
             </Typography>
-            <Typography variant="body2" color="text.secondary" noWrap>
+            <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
               {row.email}
             </Typography>
           </Box>
@@ -76,10 +76,10 @@ function ContactMessages() {
         headerName: "Message",
         render: (row) => (
           <Box sx={{ maxWidth: 380 }}>
-            <Typography fontWeight={row.status === "new" ? 800 : 500} noWrap>
+            <Typography noWrap sx={{ fontWeight: row.status === "new" ? 800 : 500 }}>
               {row.subject}
             </Typography>
-            <Typography variant="body2" color="text.secondary" noWrap>
+            <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
               {row.message}
             </Typography>
           </Box>

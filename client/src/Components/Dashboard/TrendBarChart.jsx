@@ -1,4 +1,5 @@
 import { Box, Stack, Tooltip, Typography } from "@mui/material";
+import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
 
 const shortDay = (value) => new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
 
@@ -6,9 +7,34 @@ function TrendBarChart({ data = [], valueKey = "requests", height = 180 }) {
   const max = Math.max(...data.map((item) => item[valueKey]), 1);
   const total = data.reduce((sum, item) => sum + item[valueKey], 0);
 
+  if (data.length > 0 && total === 0) {
+    return (
+      <Stack
+        spacing={1}
+        sx={{
+          height: height + 60,
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          borderRadius: 3,
+          border: 1,
+          borderStyle: "dashed",
+          borderColor: "divider",
+          px: 3,
+        }}
+      >
+        <InsightsOutlinedIcon sx={{ fontSize: 36, color: "text.disabled" }} />
+        <Typography sx={{ fontWeight: 700 }}>No new requests in the last {data.length} days</Typography>
+        <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 360 }}>
+          The chart fills in as farmers send consultation requests.
+        </Typography>
+      </Stack>
+    );
+  }
+
   return (
     <Box>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
         {total} requests in the last {data.length} days
       </Typography>
       <Stack
@@ -34,10 +60,10 @@ function TrendBarChart({ data = [], valueKey = "requests", height = 180 }) {
         ))}
       </Stack>
       <Stack direction="row" sx={{ justifyContent: "space-between", mt: 1 }}>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: "text.secondary" }}>
           {data[0] && shortDay(data[0].date)}
         </Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: "text.secondary" }}>
           Today
         </Typography>
       </Stack>

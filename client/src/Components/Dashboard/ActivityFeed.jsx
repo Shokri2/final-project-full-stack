@@ -1,11 +1,12 @@
 import { Avatar, Box, Stack, Typography } from "@mui/material";
-import { formatLabel, timeAgo } from "../../utils/format";
+import { timeAgo } from "../../utils/format";
+import { activityPhrase } from "../../utils/activity";
 import { ROLE_LABELS } from "../../utils/roles";
 
 function ActivityFeed({ activities = [] }) {
   if (activities.length === 0) {
     return (
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         No activity yet.
       </Typography>
     );
@@ -21,10 +22,9 @@ function ActivityFeed({ activities = [] }) {
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="body2">
               <strong>{activity.user_name ?? "System"}</strong>{" "}
-              {formatLabel(activity.action).toLowerCase()}
-              {activity.entity_id ? ` #${activity.entity_id}` : ""}
+              {activityPhrase(activity.action)}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" sx={{ color: "text.secondary" }}>
               {activity.user_role ? `${ROLE_LABELS[activity.user_role]} · ` : ""}
               {timeAgo(activity.created_at)}
             </Typography>

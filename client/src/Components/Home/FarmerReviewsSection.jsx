@@ -34,7 +34,7 @@ function ReviewCard({ review }) {
       <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", pt: 2, borderTop: "1px solid rgba(255,255,255,0.12)" }}>
         <Avatar sx={{ bgcolor: LIME, color: "#183D2A", fontWeight: 800 }}>{review.user_name?.[0]}</Avatar>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Typography fontWeight={700} sx={{ color: "#fff" }} noWrap>
+          <Typography sx={{ fontWeight: 700, color: "#fff" }} noWrap>
             {review.user_name}
           </Typography>
           <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.65)" }} noWrap>

@@ -11,7 +11,7 @@ function RequestImages({ images = [], onDelete, action }) {
   return (
     <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", borderRadius: 3 }}>
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-        <Typography variant="h6" fontWeight={800}>
+        <Typography variant="h6" sx={{ fontWeight: 800 }}>
           Photos ({images.length})
         </Typography>
         {action}

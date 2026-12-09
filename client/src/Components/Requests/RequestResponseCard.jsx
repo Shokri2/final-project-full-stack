@@ -22,11 +22,11 @@ function RequestResponseCard({ request }) {
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5, color: "success.main" }}>
         <SupportAgentOutlinedIcon />
-        <Typography fontWeight={800}>Agronomist's answer</Typography>
+        <Typography sx={{ fontWeight: 800 }}>Agronomist's answer</Typography>
       </Stack>
       <Typography sx={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{request.agronomist_response}</Typography>
       {request.agronomist && (
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+        <Typography variant="body2" sx={{ color: "text.secondary", mt: 1.5 }}>
           — {request.agronomist.name}
         </Typography>
       )}

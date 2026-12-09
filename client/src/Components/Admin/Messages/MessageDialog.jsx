@@ -12,12 +12,12 @@ function MessageDialog({ message, onClose, onArchive, onDelete }) {
           <DialogContent>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2, flexWrap: "wrap" }} useFlexGap>
               <StatusChip status={message.status} />
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {formatDateTime(message.created_at)}
               </Typography>
             </Stack>
-            <Typography fontWeight={700}>{message.name}</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ wordBreak: "break-all" }}>
+            <Typography sx={{ fontWeight: 700 }}>{message.name}</Typography>
+            <Typography variant="body2" sx={{ color: "text.secondary", wordBreak: "break-all" }}>
               {message.email}
             </Typography>
             <Divider sx={{ my: 2 }} />

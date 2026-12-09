@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { Box, Chip, Link as MuiLink, TextField, Typography } from "@mui/material";
+import { Box, Chip, FormControlLabel, Link as MuiLink, Switch, TextField, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 import PageHeader from "../../Components/Common/PageHeader";
 import DataTable from "../../Components/Common/DataTable";
@@ -10,10 +10,11 @@ import { useTableQuery } from "../../Hooks/useTableQuery";
 import { getActivities, getActivityActions } from "../../api/activitiesApi";
 import { formatDateTime, formatLabel } from "../../utils/format";
 import { ROLE_LABELS } from "../../utils/roles";
+import { ENTITY_NAMES, activityLabel, isSelfAction } from "../../utils/activity";
 
 const entityOptions = ["request", "user", "crop", "category", "feedback", "contact"].map((value) => ({
   value,
-  label: formatLabel(value),
+  label: ENTITY_NAMES[value],
 }));
 
 const entityLinks = {
@@ -32,6 +33,7 @@ const describeDetails = (details) => {
   }
 
   return Object.entries(details)
+    .filter(([, value]) => value !== null && value !== undefined && value !== "")
     .map(([key, value]) => `${formatLabel(key)}: ${Array.isArray(value) ? value.join(", ") : value}`)
     .join(" · ");
 };
@@ -43,37 +45,42 @@ const columns = [
     headerName: "Who",
     render: (row) => (
       <Box>
-        <Typography fontWeight={600}>{row.user_name ?? "System"}</Typography>
+        <Typography sx={{ fontWeight: 600 }}>{row.user_name ?? "System"}</Typography>
         {row.user_role && (
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: "text.secondary" }}>
             {ROLE_LABELS[row.user_role]}
           </Typography>
         )}
       </Box>
     ),
   },
-  { field: "action", headerName: "Action", render: (row) => <Chip size="small" label={formatLabel(row.action)} /> },
+  { field: "action", headerName: "Action", render: (row) => <Chip size="small" label={activityLabel(row.action)} /> },
   {
     field: "entity",
     headerName: "Target",
-    render: (row) =>
-      row.entity_type ? (
-        entityLinks[row.entity_type] && row.entity_id ? (
-          <MuiLink component={Link} to={entityLinks[row.entity_type](row.entity_id)} onClick={(event) => event.stopPropagation()}>
-            {formatLabel(row.entity_type)} #{row.entity_id}
-          </MuiLink>
-        ) : (
-          `${formatLabel(row.entity_type)}${row.entity_id ? ` #${row.entity_id}` : ""}`
-        )
+    render: (row) => {
+      if (!row.entity_type || isSelfAction(row)) {
+        return "—";
+      }
+
+      const name = ENTITY_NAMES[row.entity_type] ?? formatLabel(row.entity_type);
+
+      const deleted = row.action?.endsWith("_DELETED");
+
+      return entityLinks[row.entity_type] && row.entity_id && !deleted ? (
+        <MuiLink component={Link} to={entityLinks[row.entity_type](row.entity_id)} onClick={(event) => event.stopPropagation()}>
+          Open {name.toLowerCase()}
+        </MuiLink>
       ) : (
-        "—"
-      ),
+        name
+      );
+    },
   },
   {
     field: "details",
     headerName: "Details",
     render: (row) => (
-      <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 320 }} noWrap>
+      <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 320 }} noWrap>
         {describeDetails(row.details) || "—"}
       </Typography>
     ),
@@ -81,21 +88,21 @@ const columns = [
 ];
 
 function ActivityLog() {
-  const table = useTableQuery({ limit: 20, filters: ["action", "entity_type", "from", "to"] });
+  const table = useTableQuery({ limit: 20, filters: ["action", "entity_type", "from", "to", "hide_logins"] });
   const { query } = table;
   const fetchActivities = useCallback(
-    () => getActivities({ ...query, to: query.to ? `${query.to}T23:59:59` : "" }),
+    () => getActivities({ ...query, to: query.to ? `${query.to}T23:59:59` : "", hide_logins: query.hide_logins === "1" ? true : "" }),
     [query],
   );
   const { data, loading, error, refetch } = useFetch(fetchActivities, [fetchActivities]);
   const actions = useFetch(getActivityActions, []);
 
   const actionOptions = useMemo(
-    () => (actions.data?.actions ?? []).map((action) => ({ value: action, label: formatLabel(action) })),
+    () => (actions.data?.actions ?? []).map((action) => ({ value: action, label: activityLabel(action) })),
     [actions.data],
   );
 
-  const filtered = Boolean(query.search || query.action || query.entity_type || query.from || query.to);
+  const filtered = Boolean(query.search || query.action || query.entity_type || query.from || query.to || query.hide_logins);
 
   return (
     <>
@@ -125,6 +132,17 @@ function ActivityLog() {
           value={query.to}
           onChange={(event) => table.setFilter("to", event.target.value)}
           slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: query.from || undefined } }}
+        />
+        <FormControlLabel
+          control={
+            <Switch
+              size="small"
+              checked={query.hide_logins === "1"}
+              onChange={(event) => table.setFilter("hide_logins", event.target.checked ? "1" : "")}
+            />
+          }
+          label="Hide sign-ins"
+          sx={{ ml: 0.5, mr: 0, "& .MuiFormControlLabel-label": { fontSize: 14 } }}
         />
       </TableToolbar>
 

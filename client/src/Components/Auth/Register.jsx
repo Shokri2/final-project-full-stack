@@ -39,9 +39,9 @@ function Register() {
       title="Create your account"
       subtitle="Join farmers getting expert advice for their crops."
       footer={
-        <Typography color="text.secondary">
+        <Typography sx={{ color: "text.secondary" }}>
           Already have an account?{" "}
-          <MuiLink component={Link} to="/login" fontWeight={700} underline="hover">
+          <MuiLink component={Link} to="/login" underline="hover" sx={{ fontWeight: 700 }}>
             Sign in
           </MuiLink>
         </Typography>

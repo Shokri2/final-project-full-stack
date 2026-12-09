@@ -17,7 +17,7 @@ export const myFeedbackColumns = ({ onEdit, onDelete }) => [
     field: "target",
     headerName: "About",
     render: (row) => (
-      <Typography fontWeight={600} sx={{ maxWidth: 260 }} noWrap>
+      <Typography sx={{ fontWeight: 600, maxWidth: 260 }} noWrap>
         {feedbackTarget(row)}
       </Typography>
     ),
@@ -32,7 +32,7 @@ export const myFeedbackColumns = ({ onEdit, onDelete }) => [
     field: "comment",
     headerName: "Comment",
     render: (row) => (
-      <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 320, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+      <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 320, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
         {row.comment}
       </Typography>
     ),
@@ -44,7 +44,7 @@ export const myFeedbackColumns = ({ onEdit, onDelete }) => [
       <Box>
         <StatusChip status={row.status} label={row.status === "approved" ? "Published" : undefined} />
         {row.rejection_reason && (
-          <Typography variant="caption" color="error" sx={{ display: "block", mt: 0.5, maxWidth: 200 }}>
+          <Typography variant="caption" sx={{ color: "error", display: "block", mt: 0.5, maxWidth: 200 }}>
             {row.rejection_reason}
           </Typography>
         )}

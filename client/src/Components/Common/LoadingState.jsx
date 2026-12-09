@@ -25,7 +25,7 @@ function LoadingState({ message = "Loading...", fullPage = false, variant = "spi
       }}
     >
       <CircularProgress color="primary" />
-      <Typography color="text.secondary">{message}</Typography>
+      <Typography sx={{ color: "text.secondary" }}>{message}</Typography>
     </Box>
   );
 }

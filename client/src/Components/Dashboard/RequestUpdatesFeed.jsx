@@ -6,7 +6,7 @@ import { timeAgo } from "../../utils/format";
 function RequestUpdatesFeed({ updates = [], basePath }) {
   if (updates.length === 0) {
     return (
-      <Typography color="text.secondary" variant="body2">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         No updates yet.
       </Typography>
     );
@@ -23,14 +23,13 @@ function RequestUpdatesFeed({ updates = [], basePath }) {
               to={`${basePath}/${update.request_id}`}
               underline="hover"
               color="inherit"
-              fontWeight={600}
-              sx={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+              sx={{ fontWeight: 600, display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
             >
               {update.request_title}
             </MuiLink>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.5, flexWrap: "wrap" }} useFlexGap>
               <StatusChip status={update.to_status} />
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{ color: "text.secondary" }}>
                 by {update.changed_by_name ?? "System"} · {timeAgo(update.created_at)}
               </Typography>
             </Stack>

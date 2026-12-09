@@ -43,11 +43,11 @@ function AgronomistDashboard() {
       />
 
       <Stack direction="row" spacing={1} sx={{ mb: 3, flexWrap: "wrap", alignItems: "center" }} useFlexGap>
-        <Typography color="text.secondary" fontWeight={600}>
+        <Typography sx={{ color: "text.secondary", fontWeight: 600 }}>
           Specialties:
         </Typography>
         {specialties.length === 0 ? (
-          <Typography color="text.secondary">None yet — ask the admin to add your specialties.</Typography>
+          <Typography sx={{ color: "text.secondary" }}>None yet — ask the admin to add your specialties.</Typography>
         ) : (
           specialties.map((specialty) => <Chip key={specialty.id} label={specialty.name} color="primary" variant="outlined" />)
         )}

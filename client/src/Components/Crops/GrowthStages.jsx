@@ -32,7 +32,7 @@ function GrowthStages({ stages = [] }) {
               }}
             >
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}>
-                <Typography fontWeight={800}>{stage.name}</Typography>
+                <Typography sx={{ fontWeight: 800 }}>{stage.name}</Typography>
                 {stage.duration_days && (
                   <Chip
                     size="small"
@@ -44,7 +44,7 @@ function GrowthStages({ stages = [] }) {
               </Box>
             </StepLabel>
             <StepContent>
-              <Typography color="text.secondary">{stage.tips || "No tips added for this stage."}</Typography>
+              <Typography sx={{ color: "text.secondary" }}>{stage.tips || "No tips added for this stage."}</Typography>
             </StepContent>
           </Step>
         ))}

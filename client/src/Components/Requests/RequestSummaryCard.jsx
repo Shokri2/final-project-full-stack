@@ -6,7 +6,7 @@ import { getCropImage } from "../../utils/cropImages";
 function Row({ label, children }) {
   return (
     <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         {label}
       </Typography>
       <Box sx={{ textAlign: "right", fontWeight: 600, fontSize: 14, wordBreak: "break-word" }}>{children}</Box>
@@ -20,8 +20,8 @@ function RequestSummaryCard({ request, showFarmer }) {
       <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 2 }}>
         <Avatar variant="rounded" src={getCropImage(request.crop)} sx={{ width: 52, height: 52 }} />
         <Box>
-          <Typography fontWeight={800}>{request.crop.name}</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography sx={{ fontWeight: 800 }}>{request.crop.name}</Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
             {request.crop.category_name}
           </Typography>
         </Box>

@@ -79,9 +79,10 @@ const getAgronomistWorkload = async () => {
 
 const getRecentActivities = async () => {
   const result = await pool.query(
-    `SELECT a.id, a.action, a.entity_type, a.entity_id, a.created_at, u.name AS user_name, u.role AS user_role
+    `SELECT a.id, a.action, a.entity_type, a.entity_id, a.created_at, a.user_id, u.name AS user_name, u.role AS user_role
      FROM activity_logs a
      LEFT JOIN users u ON u.id = a.user_id
+     WHERE a.action <> 'USER_LOGGED_IN'
      ORDER BY a.created_at DESC, a.id DESC
      LIMIT 8`,
   );

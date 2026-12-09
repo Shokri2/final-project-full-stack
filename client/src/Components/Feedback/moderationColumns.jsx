@@ -12,10 +12,10 @@ export const moderationColumns = ({ onView, onApprove, onReject }) => [
     headerName: "Author",
     render: (row) => (
       <Box sx={{ minWidth: 0, maxWidth: 200 }}>
-        <Typography fontWeight={700} noWrap>
+        <Typography noWrap sx={{ fontWeight: 700 }}>
           {row.user_name}
         </Typography>
-        <Typography variant="body2" color="text.secondary" noWrap>
+        <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
           {row.user_email}
         </Typography>
       </Box>
@@ -42,8 +42,7 @@ export const moderationColumns = ({ onView, onApprove, onReject }) => [
     render: (row) => (
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ maxWidth: 300, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}
+        sx={{ color: "text.secondary", maxWidth: 300, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}
       >
         {row.comment}
       </Typography>

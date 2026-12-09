@@ -12,7 +12,7 @@ function PageHeader({ title, subtitle, actions, breadcrumbs = [] }) {
                 {item.label}
               </Link>
             ) : (
-              <Typography key={item.label} color="text.primary">
+              <Typography key={item.label} sx={{ color: "text.primary" }}>
                 {item.label}
               </Typography>
             ),
@@ -24,11 +24,11 @@ function PageHeader({ title, subtitle, actions, breadcrumbs = [] }) {
         direction={{ xs: "column", sm: "row" }}
         spacing={2} sx={{ justifyContent: "space-between", alignItems: { xs: "stretch", sm: "center" } }}>
         <Box>
-          <Typography variant="h4" fontWeight={800} sx={{ fontSize: { xs: 26, md: 32 } }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: 26, md: 32 } }}>
             {title}
           </Typography>
           {subtitle && (
-            <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+            <Typography sx={{ color: "text.secondary", mt: 0.5 }}>
               {subtitle}
             </Typography>
           )}

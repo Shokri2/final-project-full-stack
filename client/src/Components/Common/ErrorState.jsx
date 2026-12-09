@@ -16,11 +16,11 @@ function ErrorState({ title = "Something went wrong", message, onRetry }) {
       }}
     >
       <ErrorOutlineIcon sx={{ fontSize: 48, color: "error.main", mb: 1 }} />
-      <Typography variant="h6" fontWeight={700}>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>
       {message && (
-        <Typography color="text.secondary" sx={{ mt: 1, mb: 2 }}>
+        <Typography sx={{ color: "text.secondary", mt: 1, mb: 2 }}>
           {message}
         </Typography>
       )}

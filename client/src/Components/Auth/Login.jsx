@@ -28,19 +28,31 @@ function Login() {
 
   return (
     <AuthLayout
-      title="Welcome back"
-      subtitle="Sign in to follow your consultations and crops."
+      title="Sign in"
+      subtitle="Use the email and password you registered with."
+      heroTitle={"Your fields\nare waiting."}
+      heroText="Pick up your consultations, crop guides and specialist replies where you left off."
       footer={
-        <Typography color="text.secondary">
+        <Typography sx={{ color: "text.secondary" }}>
           Don't have an account?{" "}
-          <MuiLink component={Link} to="/register" fontWeight={700} underline="hover">
+          <MuiLink component={Link} to="/register" underline="hover" sx={{ fontWeight: 700 }}>
             Create account
           </MuiLink>
         </Typography>
       }
     >
       {location.state?.from && (
-        <Alert severity="info" sx={{ mb: 3 }}>
+        <Alert
+          severity="info"
+          icon={false}
+          sx={{
+            mb: 3,
+            borderRadius: "14px",
+            bgcolor: "rgba(217,243,106,0.1)",
+            color: "#E9F1E8",
+            border: "1px solid rgba(217,243,106,0.35)",
+          }}
+        >
           Please log in to continue.
         </Alert>
       )}
@@ -63,12 +75,12 @@ function Login() {
           autoComplete="current-password"
           disabled={loading}
         />
-        <SubmitButton loading={loading} loadingText="Signing in..." fullWidth sx={{ py: 1.4 }}>
+        <SubmitButton loading={loading} loadingText="Signing in..." fullWidth>
           Sign in
         </SubmitButton>
       </Stack>
 
-      <Typography color="text.secondary" fontSize={14} sx={{ mt: 2, textAlign: "center" }}>
+      <Typography sx={{ color: "text.secondary", fontSize: 14, mt: 2.5, textAlign: "center" }}>
         Didn't get the verification email?{" "}
         <MuiLink component={Link} to="/verify-email" underline="hover">
           Resend it

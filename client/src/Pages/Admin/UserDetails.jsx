@@ -28,8 +28,8 @@ function ActionRow({ title, description, children }) {
       sx={{ justifyContent: "space-between", alignItems: { sm: "center" }, py: 2, borderBottom: 1, borderColor: "divider", "&:last-child": { borderBottom: 0 } }}
     >
       <div>
-        <Typography fontWeight={700}>{title}</Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography sx={{ fontWeight: 700 }}>{title}</Typography>
+        <Typography variant="body2" sx={{ color: "text.secondary" }}>
           {description}
         </Typography>
       </div>

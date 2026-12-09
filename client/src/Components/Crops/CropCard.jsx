@@ -1,4 +1,4 @@
-import { Box, Button, Card, CardContent, CardMedia, Chip, Rating, Stack, Typography } from "@mui/material";
+import { Box, Button, Card, CardContent, CardMedia, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
@@ -48,37 +48,16 @@ function CropCard({ crop, detailsPath }) {
           }}
           sx={{ height: "100%", objectFit: "cover", transition: "transform 0.5s ease" }}
         />
-        <Chip
-          label={crop.category_name}
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 12,
-            left: 12,
-            bgcolor: "rgba(255,255,255,0.92)",
-            color: "#183D2A",
-            backdropFilter: "blur(6px)",
-          }}
-        />
       </Box>
 
       <CardContent sx={{ p: 2.5, flex: 1, display: "flex", flexDirection: "column", gap: 1.5 }}>
-        <Box>
-          <Typography variant="h6" fontWeight={800} noWrap>
-            {crop.name}
-          </Typography>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.5 }}>
-            <Rating value={Number(crop.average_rating) || 0} precision={0.5} size="small" readOnly />
-            <Typography variant="caption" color="text.secondary">
-              {crop.reviews_count > 0 ? `${crop.average_rating} (${crop.reviews_count})` : "No reviews yet"}
-            </Typography>
-          </Stack>
-        </Box>
+        <Typography variant="h6" noWrap sx={{ fontWeight: 800 }}>
+          {crop.name}
+        </Typography>
 
         <Typography
           variant="body2"
-          color="text.secondary"
-          sx={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "2.9em" }}
+          sx={{ color: "text.secondary", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "2.9em" }}
         >
           {crop.description}
         </Typography>

@@ -24,10 +24,10 @@ function StatusBreakdown({ counts, onSelect }) {
           sx={{ cursor: onSelect ? "pointer" : "default", borderRadius: 1, "&:hover": onSelect ? { bgcolor: "action.hover" } : {} }}
         >
           <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
-            <Typography variant="body2" fontWeight={600}>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>
               {formatLabel(status)}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {counts[status]} · {Math.round((counts[status] / total) * 100)}%
             </Typography>
           </Stack>

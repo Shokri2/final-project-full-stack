@@ -39,7 +39,7 @@ function FeedbackDialog({ open, title, subtitle, initialValues, cropOptions, loa
         <DialogTitle fontWeight={800}>{title}</DialogTitle>
         <DialogContent>
           {subtitle && (
-            <Typography color="text.secondary" sx={{ mb: 2 }}>
+            <Typography sx={{ color: "text.secondary", mb: 2 }}>
               {subtitle}
             </Typography>
           )}
@@ -66,7 +66,7 @@ function FeedbackDialog({ open, title, subtitle, initialValues, cropOptions, loa
                       size="large"
                       disabled={loading}
                     />
-                    <Typography color="text.secondary">{ratingLabels[rating]}</Typography>
+                    <Typography sx={{ color: "text.secondary" }}>{ratingLabels[rating]}</Typography>
                   </Stack>
                   <FormHelperText error={Boolean(fieldState.error)}>{fieldState.error?.message ?? " "}</FormHelperText>
                 </Box>

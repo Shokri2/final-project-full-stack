@@ -7,10 +7,10 @@ export const titleColumn = {
   headerName: "Request",
   render: (row) => (
     <Box sx={{ minWidth: 0, maxWidth: 360 }}>
-      <Typography fontWeight={700} noWrap>
+      <Typography noWrap sx={{ fontWeight: 700 }}>
         {row.title}
       </Typography>
-      <Typography variant="body2" color="text.secondary" noWrap>
+      <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
         {row.crop_name}
         {row.attachments_count > 0 ? ` · ${row.attachments_count} photo${row.attachments_count > 1 ? "s" : ""}` : ""}
       </Typography>
@@ -40,7 +40,7 @@ export const farmerColumn = {
 export const agronomistColumn = {
   field: "agronomist_name",
   headerName: "Agronomist",
-  render: (row) => row.agronomist_name ?? <Typography color="text.secondary" variant="body2">Not assigned</Typography>,
+  render: (row) => row.agronomist_name ?? <Typography variant="body2" sx={{ color: "text.secondary" }}>Not assigned</Typography>,
 };
 
 export const createdColumn = {

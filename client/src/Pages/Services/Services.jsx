@@ -61,7 +61,7 @@ function Services() {
                   >
                     {service.icon}
                   </Box>
-                  <Typography variant="h6" fontWeight={800}>
+                  <Typography variant="h6" sx={{ fontWeight: 800 }}>
                     {service.title}
                   </Typography>
                   <Typography sx={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, mt: 1, flex: 1 }}>

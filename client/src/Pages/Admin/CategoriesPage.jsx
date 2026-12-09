@@ -35,8 +35,8 @@ function CategoriesPage() {
         sortField: "name",
         render: (row) => (
           <>
-            <Typography fontWeight={700}>{row.name}</Typography>
-            <Typography variant="body2" color="text.secondary" noWrap sx={{ maxWidth: 360 }}>
+            <Typography sx={{ fontWeight: 700 }}>{row.name}</Typography>
+            <Typography variant="body2" noWrap sx={{ color: "text.secondary", maxWidth: 360 }}>
               {row.description || "—"}
             </Typography>
           </>

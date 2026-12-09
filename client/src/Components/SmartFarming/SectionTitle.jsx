@@ -8,7 +8,7 @@ function SectionTitle({ overline, title, subtitle }) {
         {title}
       </Typography>
       {subtitle && (
-        <Typography color="text.secondary" sx={{ mt: 1.5, fontSize: 17, lineHeight: 1.7 }}>
+        <Typography sx={{ color: "text.secondary", mt: 1.5, fontSize: 17, lineHeight: 1.7 }}>
           {subtitle}
         </Typography>
       )}

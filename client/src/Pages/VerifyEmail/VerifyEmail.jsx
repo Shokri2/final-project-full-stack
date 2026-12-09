@@ -12,7 +12,7 @@ function VerifyingState() {
   return (
     <Box sx={{ textAlign: "center", py: 4 }}>
       <CircularProgress />
-      <Typography color="text.secondary" sx={{ mt: 2 }}>
+      <Typography sx={{ color: "text.secondary", mt: 2 }}>
         Verifying your email...
       </Typography>
     </Box>
@@ -23,10 +23,10 @@ function VerifiedState() {
   return (
     <Box sx={{ textAlign: "center", py: 2 }}>
       <VerifiedOutlinedIcon sx={{ fontSize: 64, color: "success.main" }} />
-      <Typography variant="h6" fontWeight={800} sx={{ mt: 1 }}>
+      <Typography variant="h6" sx={{ fontWeight: 800, mt: 1 }}>
         Your email is verified
       </Typography>
-      <Typography color="text.secondary" sx={{ mt: 1, mb: 3 }}>
+      <Typography sx={{ color: "text.secondary", mt: 1, mb: 3 }}>
         Your account is active. You can sign in now.
       </Typography>
       <Button variant="contained" size="large" component={Link} to="/login" fullWidth>
@@ -101,7 +101,7 @@ function VerifyEmail() {
         <Box sx={{ textAlign: "center", mb: 3 }}>
           <MarkEmailReadOutlinedIcon sx={{ fontSize: 56, color: "primary.main" }} />
           {email && (
-            <Typography fontWeight={700} sx={{ mt: 1, wordBreak: "break-all" }}>
+            <Typography sx={{ fontWeight: 700, mt: 1, wordBreak: "break-all" }}>
               {email}
             </Typography>
           )}

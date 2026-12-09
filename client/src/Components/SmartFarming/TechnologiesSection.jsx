@@ -83,10 +83,10 @@ function TechnologiesSection() {
                 >
                   {item.icon}
                 </Box>
-                <Typography variant="h6" fontWeight={800}>
+                <Typography variant="h6" sx={{ fontWeight: 800 }}>
                   {item.title}
                 </Typography>
-                <Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.7 }}>
+                <Typography sx={{ color: "text.secondary", mt: 1, lineHeight: 1.7 }}>
                   {item.text}
                 </Typography>
               </CardContent>

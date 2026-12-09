@@ -6,7 +6,7 @@ import { ROLE_LABELS } from "../../utils/roles";
 function RequestTimeline({ history = [] }) {
   return (
     <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", borderRadius: 3 }}>
-      <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
+      <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
         Status history
       </Typography>
       <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0 }}>
@@ -28,7 +28,7 @@ function RequestTimeline({ history = [] }) {
             <Box sx={{ pb: 2.5, minWidth: 0 }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }} useFlexGap>
                 <StatusChip status={entry.to_status} />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{ color: "text.secondary" }}>
                   {formatDateTime(entry.created_at)}
                 </Typography>
               </Stack>
@@ -37,7 +37,7 @@ function RequestTimeline({ history = [] }) {
                 {entry.changed_by?.role ? ` (${ROLE_LABELS[entry.changed_by.role]})` : ""}
               </Typography>
               {entry.note && (
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, wordBreak: "break-word" }}>
+                <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5, wordBreak: "break-word" }}>
                   {entry.note}
                 </Typography>
               )}

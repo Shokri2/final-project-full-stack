@@ -55,10 +55,10 @@ function FaqSection() {
             }}
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ px: 3, py: 1 }}>
-              <Typography fontWeight={700}>{faq.question}</Typography>
+              <Typography sx={{ fontWeight: 700 }}>{faq.question}</Typography>
             </AccordionSummary>
             <AccordionDetails sx={{ px: 3, pb: 3 }}>
-              <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
+              <Typography sx={{ color: "text.secondary", lineHeight: 1.8 }}>
                 {faq.answer}
               </Typography>
             </AccordionDetails>

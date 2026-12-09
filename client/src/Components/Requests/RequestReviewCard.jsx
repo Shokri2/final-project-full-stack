@@ -11,7 +11,7 @@ function RequestReviewCard({ request, onReview }) {
 
   return (
     <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", borderRadius: 3 }}>
-      <Typography variant="h6" fontWeight={800} sx={{ mb: 1.5 }}>
+      <Typography variant="h6" sx={{ fontWeight: 800, mb: 1.5 }}>
         Your review
       </Typography>
       {request.feedback ? (
@@ -23,11 +23,11 @@ function RequestReviewCard({ request, onReview }) {
               label={request.feedback.status === "approved" ? "Published" : undefined}
             />
           </Stack>
-          <Typography color="text.secondary">{request.feedback.comment}</Typography>
+          <Typography sx={{ color: "text.secondary" }}>{request.feedback.comment}</Typography>
         </>
       ) : (
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
-          <Typography color="text.secondary">Was the answer helpful? Rate this consultation.</Typography>
+          <Typography sx={{ color: "text.secondary" }}>Was the answer helpful? Rate this consultation.</Typography>
           <Button variant="contained" startIcon={<RateReviewOutlinedIcon />} onClick={onReview}>
             Leave a review
           </Button>

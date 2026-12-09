@@ -6,6 +6,7 @@ export const activitiesQuerySchema = Joi.object({
   action: Joi.string().trim().uppercase().max(50),
   entity_type: Joi.string().trim().lowercase().valid("user", "category", "crop", "request", "feedback", "contact"),
   user_id: Joi.number().integer().positive(),
+  hide_logins: Joi.boolean(),
   from: Joi.date().iso().messages({
     "date.format": "from must be a date like 2026-11-01.",
   }),

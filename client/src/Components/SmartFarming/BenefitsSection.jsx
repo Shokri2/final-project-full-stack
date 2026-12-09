@@ -33,8 +33,8 @@ function BenefitsSection() {
                 <Stack key={benefit.title} direction="row" spacing={1.5}>
                   <CheckCircleRoundedIcon color="primary" sx={{ mt: 0.25 }} />
                   <Box>
-                    <Typography fontWeight={800}>{benefit.title}</Typography>
-                    <Typography color="text.secondary" sx={{ mt: 0.5, lineHeight: 1.6 }}>
+                    <Typography sx={{ fontWeight: 800 }}>{benefit.title}</Typography>
+                    <Typography sx={{ color: "text.secondary", mt: 0.5, lineHeight: 1.6 }}>
                       {benefit.text}
                     </Typography>
                   </Box>

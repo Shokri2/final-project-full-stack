@@ -7,11 +7,11 @@ function EmptyState({ icon, title = "Nothing here yet", description, actionLabel
       <Box sx={{ color: "text.secondary", mb: 1, "& svg": { fontSize: 52 } }}>
         {icon ?? <InboxOutlinedIcon />}
       </Box>
-      <Typography variant="h6" fontWeight={700}>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>
       {description && (
-        <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 420, mx: "auto" }}>
+        <Typography sx={{ color: "text.secondary", mt: 1, maxWidth: 420, mx: "auto" }}>
           {description}
         </Typography>
       )}

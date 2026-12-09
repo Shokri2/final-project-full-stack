@@ -19,14 +19,14 @@ function GrowthStagesEditor({ control, disabled }) {
   return (
     <Box>
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
-        <Typography fontWeight={800}>Growth stages ({fields.length})</Typography>
+        <Typography sx={{ fontWeight: 800 }}>Growth stages ({fields.length})</Typography>
         <Button startIcon={<AddIcon />} onClick={() => append(emptyStage)} disabled={disabled || fields.length >= 20}>
           Add stage
         </Button>
       </Stack>
 
       {fields.length === 0 && (
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{ color: "text.secondary" }}>
           No stages yet. Add them in order from planting to harvest.
         </Typography>
       )}
@@ -35,7 +35,7 @@ function GrowthStagesEditor({ control, disabled }) {
         {fields.map((field, index) => (
           <Paper key={field.id} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
             <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-              <Typography fontWeight={700} color="primary.main">
+              <Typography sx={{ fontWeight: 700, color: "primary.main" }}>
                 Stage {index + 1}
               </Typography>
               <Stack direction="row">

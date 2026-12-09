@@ -34,7 +34,7 @@ function RatingSummary({ summary }) {
         {summary.average_rating ?? "–"}
       </Typography>
       <Rating value={Number(summary.average_rating) || 0} precision={0.5} readOnly />
-      <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
+      <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
         {summary.reviews_count} approved reviews
       </Typography>
       <Stack spacing={0.75}>
@@ -48,7 +48,7 @@ function RatingSummary({ summary }) {
               value={summary.reviews_count ? (summary[key] / summary.reviews_count) * 100 : 0}
               sx={{ flex: 1, height: 8, borderRadius: 4, bgcolor: "action.selected" }}
             />
-            <Typography variant="body2" color="text.secondary" sx={{ width: 20, textAlign: "right" }}>
+            <Typography variant="body2" sx={{ color: "text.secondary", width: 20, textAlign: "right" }}>
               {summary[key]}
             </Typography>
           </Stack>
@@ -64,16 +64,16 @@ function ReviewItem({ review }) {
       <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1 }}>
         <Avatar sx={{ bgcolor: "primary.main", width: 36, height: 36 }}>{review.user_name?.[0]}</Avatar>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography fontWeight={700} noWrap>
+          <Typography noWrap sx={{ fontWeight: 700 }}>
             {review.user_name}
           </Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: "text.secondary" }}>
             {timeAgo(review.created_at)}
           </Typography>
         </Box>
         <Rating value={review.rating} readOnly size="small" />
       </Stack>
-      <Typography color="text.secondary">{review.comment}</Typography>
+      <Typography sx={{ color: "text.secondary" }}>{review.comment}</Typography>
       {review.verified_consultation && (
         <Chip
           icon={<VerifiedOutlinedIcon />}

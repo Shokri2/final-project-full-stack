@@ -20,7 +20,7 @@ function AttentionPanel({ attention }) {
             to={item.to}
             sx={{ borderRadius: 2, border: 1, borderColor: "divider", justifyContent: "space-between" }}
           >
-            <Typography variant="body2" fontWeight={600}>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>
               {item.label}
             </Typography>
             <Chip size="small" label={attention[item.key]} color={attention[item.key] > 0 ? "warning" : "default"} />
@@ -30,7 +30,7 @@ function AttentionPanel({ attention }) {
 
       {attention.oldest_pending_requests.length > 0 && (
         <>
-          <Typography variant="subtitle2" fontWeight={800} sx={{ mt: 2.5, mb: 0.5 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 800, mt: 2.5, mb: 0.5 }}>
             Oldest unassigned requests
           </Typography>
           <List dense disablePadding>

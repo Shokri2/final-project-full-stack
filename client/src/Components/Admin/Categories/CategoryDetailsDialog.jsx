@@ -22,14 +22,14 @@ function CategoryDetailsContent({ id }) {
 
   return (
     <Stack spacing={2.5}>
-      <Typography color="text.secondary">{category.description || "No description."}</Typography>
+      <Typography sx={{ color: "text.secondary" }}>{category.description || "No description."}</Typography>
       <Box>
-        <Typography fontWeight={800} sx={{ mb: 1 }}>
+        <Typography sx={{ fontWeight: 800, mb: 1 }}>
           Crops ({category.crops.length})
         </Typography>
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
           {category.crops.length === 0 ? (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               No crops yet.
             </Typography>
           ) : (
@@ -40,12 +40,12 @@ function CategoryDetailsContent({ id }) {
         </Stack>
       </Box>
       <Box>
-        <Typography fontWeight={800} sx={{ mb: 1 }}>
+        <Typography sx={{ fontWeight: 800, mb: 1 }}>
           Specialist agronomists ({category.agronomists.length})
         </Typography>
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
           {category.agronomists.length === 0 ? (
-            <Typography variant="body2" color="warning.main">
+            <Typography variant="body2" sx={{ color: "warning.main" }}>
               No agronomist covers this category, so its requests cannot be assigned.
             </Typography>
           ) : (
@@ -53,7 +53,7 @@ function CategoryDetailsContent({ id }) {
           )}
         </Stack>
       </Box>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         {category.requests_count} consultation requests · created {formatDate(category.created_at)}
         {category.created_by_name ? ` by ${category.created_by_name}` : ""}
       </Typography>

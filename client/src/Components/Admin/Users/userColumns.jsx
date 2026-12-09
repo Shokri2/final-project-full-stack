@@ -25,10 +25,10 @@ export const userColumns = [
           {row.name?.[0]}
         </Avatar>
         <Box sx={{ minWidth: 0 }}>
-          <Typography fontWeight={700} noWrap>
+          <Typography noWrap sx={{ fontWeight: 700 }}>
             {row.name}
           </Typography>
-          <Typography variant="body2" color="text.secondary" noWrap>
+          <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
             {row.email}
           </Typography>
         </Box>

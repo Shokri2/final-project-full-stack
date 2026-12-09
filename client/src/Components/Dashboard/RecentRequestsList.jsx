@@ -6,7 +6,7 @@ import { timeAgo } from "../../utils/format";
 function RecentRequestsList({ requests = [], basePath, emptyText = "No requests yet.", showFarmer }) {
   if (requests.length === 0) {
     return (
-      <Typography color="text.secondary" variant="body2">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         {emptyText}
       </Typography>
     );

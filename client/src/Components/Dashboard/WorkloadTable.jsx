@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function WorkloadTable({ rows = [] }) {
   if (rows.length === 0) {
     return (
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" sx={{ color: "text.secondary" }}>
         No agronomists yet.
       </Typography>
     );
@@ -27,7 +27,7 @@ function WorkloadTable({ rows = [] }) {
         {rows.map((row) => (
           <TableRow key={row.id}>
             <TableCell>
-              <MuiLink component={Link} to={`/admin/users/${row.id}`} underline="hover" color="inherit" fontWeight={600}>
+              <MuiLink component={Link} to={`/admin/users/${row.id}`} underline="hover" color="inherit" sx={{ fontWeight: 600 }}>
                 {row.name}
               </MuiLink>
               {!row.is_active && <Chip label="Inactive" size="small" color="error" sx={{ ml: 1 }} />}

@@ -154,32 +154,82 @@ function Header() {
               </>
             ) : (
               <>
-                <Button component={Link} to="/login" sx={lightButton}>
-                  Login
-                </Button>
-                <Button
-                  component={Link}
-                  to="/register"
-                  variant="contained"
-                  endIcon={<ArrowOutwardIcon />}
+                <Box
                   sx={{
-                    bgcolor: "#D9F36A",
-                    color: "#172514",
-                    borderRadius: 50,
-                    px: 2.2,
-                    py: 1.2,
-                    fontWeight: 800,
-                    textTransform: "none",
-                    whiteSpace: "nowrap",
-                    boxShadow: "none",
-                    "&:hover": {
-                      bgcolor: "#E8FF91",
-                      boxShadow: "none",
-                    },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    p: 0.5,
+                    borderRadius: 999,
+                    border: "1px solid rgba(255,255,255,0.18)",
+                    bgcolor: "rgba(255,255,255,0.06)",
                   }}
                 >
-                  Register
-                </Button>
+                  <Button
+                    component={Link}
+                    to="/login"
+                    sx={{
+                      color: "#fff",
+                      textTransform: "none",
+                      fontWeight: 700,
+                      fontSize: 15,
+                      borderRadius: 999,
+                      px: 2.4,
+                      py: 1,
+                      transition: "background-color .2s ease, color .2s ease",
+                      "&:hover": { bgcolor: "rgba(255,255,255,0.1)", color: "#D9F36A" },
+                      "&:focus-visible": { outline: "2px solid #D9F36A", outlineOffset: 2 },
+                    }}
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    component={Link}
+                    to="/register"
+                    variant="contained"
+                    endIcon={
+                      <Box
+                        component="span"
+                        className="register-arrow"
+                        sx={{
+                          display: "grid",
+                          placeItems: "center",
+                          width: 30,
+                          height: 30,
+                          borderRadius: "50%",
+                          bgcolor: "#172514",
+                          color: "#D9F36A",
+                          transition: "transform .3s cubic-bezier(.2,.7,.2,1)",
+                        }}
+                      >
+                        <ArrowOutwardIcon sx={{ fontSize: 17 }} />
+                      </Box>
+                    }
+                    sx={{
+                      bgcolor: "#D9F36A",
+                      color: "#172514",
+                      borderRadius: 999,
+                      pl: 2.4,
+                      pr: 0.7,
+                      py: 0.7,
+                      fontWeight: 800,
+                      fontSize: 15,
+                      textTransform: "none",
+                      whiteSpace: "nowrap",
+                      boxShadow: "none",
+                      "& .MuiButton-endIcon": { ml: 1.4, mr: 0 },
+                      "&:hover": {
+                        bgcolor: "#E8FF91",
+                        boxShadow: "0 6px 22px rgba(217,243,106,0.28)",
+                      },
+                      "&:hover .register-arrow": { transform: "rotate(45deg)" },
+                      "&:focus-visible": { outline: "2px solid #fff", outlineOffset: 2 },
+                      "@media (prefers-reduced-motion: reduce)": { "& .register-arrow": { transition: "none" } },
+                    }}
+                  >
+                    Register
+                  </Button>
+                </Box>
               </>
             )}
           </Stack>
