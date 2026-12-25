@@ -4,6 +4,7 @@ import {
   verifyEmailController,
   resendVerificationController,
   loginController,
+  demoLoginController,
   refreshTokenController,
   logoutController,
   getCurrentUserController,
@@ -51,6 +52,8 @@ router.post(
   validate(loginSchema),
   loginController,
 );
+
+router.post("/auth/demo", sensitiveRateLimiter, demoLoginController);
 
 router.post(
   "/auth/refresh",

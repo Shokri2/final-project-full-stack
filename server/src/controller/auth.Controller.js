@@ -20,6 +20,7 @@ import {
 } from "../model/emailVerification.Model.js";
 import {
   generateAcessTokens,
+  generateDemoToken,
   generateRefreshTokens,
   generateRandomToken,
 } from "../utils/token.js";
@@ -29,6 +30,9 @@ import {
 } from "../utils/cookies.js";
 import { sendVerificationEmail } from "../utils/email.js";
 import { logActivity } from "../utils/activityLog.js";
+
+// Seeded farmer with sample requests in every status
+const DEMO_EMAIL = "ahmad.farmer@alhasad.test";
 
 const EMAIL_VERIFICATION_TTL = 24 * 60 * 60 * 1000;
 
@@ -258,6 +262,30 @@ export const loginController = async (req, res, next) => {
       message: "Login successful.",
       user: toSafeUser(userRecord),
       accessTokens,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const demoLoginController = async (req, res, next) => {
+  try {
+    const [user] = await findUserByEmail({ email: DEMO_EMAIL });
+
+    // Only ever the farmer role: other roles can see other people's data
+    if (!user || !user.is_active || user.role !== "user") {
+      return res.status(404).json({
+        message: "The demo account is not available.",
+      });
+    }
+
+    // Otherwise a leftover cookie could switch the demo to an older real session
+    clearRefreshTokenCookie(res);
+
+    return res.status(200).json({
+      message: "Welcome to the demo. You can look around, but changes are disabled.",
+      user: toSafeUser(user),
+      accessTokens: generateDemoToken(user),
     });
   } catch (error) {
     return next(error);

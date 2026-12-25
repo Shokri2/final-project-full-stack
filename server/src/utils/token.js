@@ -17,6 +17,24 @@ export const generateAcessTokens = (user) => {
   );
 };
 
+// Demo sessions are read-only and have no refresh token, so they simply end
+export const generateDemoToken = (user) => {
+  return jwt.sign(
+    {
+      id: user.id,
+      role: user.role,
+      type: "access",
+      demo: true,
+    },
+    process.env.ACCESS_JWT_SECRET,
+    {
+      expiresIn: "1h",
+      issuer: "my-api",
+      audience: "my-client",
+    },
+  );
+};
+
 export const generateRefreshTokens = (user) => {
   return jwt.sign(
     {

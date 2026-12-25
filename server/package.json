@@ -12,7 +12,7 @@
     "joi": "^18.2.9",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.0.2",
-    "nodemailer": "^7.0.9",
+    "nodemailer": "^11.2.0",
     "pg": "^8.23.0"
   },
   "name": "server",
@@ -22,7 +22,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test --test-concurrency=1 --test-force-exit tests/*.test.js",
     "migrate": "node-pg-migrate",
     "migrate:up": "node-pg-migrate up",
     "migrate:down": "node-pg-migrate down",
@@ -34,6 +34,8 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "node-pg-migrate": "^9.0.0"
+    "node-pg-migrate": "^9.0.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }
