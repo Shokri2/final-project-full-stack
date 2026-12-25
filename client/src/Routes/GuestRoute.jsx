@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuthContext } from "../Context/AuthContext";
+import { useAuthContext } from "../Context/contexts";
 import LoadingState from "../Components/Common/LoadingState";
 import { getRoleHome } from "../utils/roles";
 

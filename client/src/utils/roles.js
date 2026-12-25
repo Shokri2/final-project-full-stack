@@ -13,3 +13,9 @@ export const ROLE_LABELS = {
 export const getRoleHome = (user) => {
   return ROLE_HOME[user?.role] ?? "/";
 };
+
+export const ROLE_OPTIONS = [
+  { value: "user", label: "Farmer" },
+  { value: "agronomist", label: "Agronomist" },
+  { value: "admin", label: "Admin" },
+];

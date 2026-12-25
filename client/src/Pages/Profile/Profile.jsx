@@ -9,7 +9,7 @@ import ProfileSummaryCard from "../../Components/Profile/ProfileSummaryCard";
 import ProfileForm from "../../Components/Profile/ProfileForm";
 import { useFetch } from "../../Hooks/useFetch";
 import { useAsyncAction } from "../../Hooks/useAsyncAction";
-import { useAuthContext } from "../../Context/AuthContext";
+import { useAuthContext } from "../../Context/contexts";
 import { getCurrentUser } from "../../api/authApi";
 import { updateUser } from "../../api/usersApi";
 

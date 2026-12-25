@@ -11,7 +11,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import FormTextField from "../Form/FormTextField";
 import FormSelect from "../Form/FormSelect";
 import SubmitButton from "../Form/SubmitButton";
@@ -20,7 +20,7 @@ import { lengthRules } from "../Form/rules";
 const ratingLabels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
 function FeedbackDialog({ open, title, subtitle, initialValues, cropOptions, loading, onSubmit, onClose }) {
-  const { control, handleSubmit, reset, watch } = useForm({
+  const { control, handleSubmit, reset } = useForm({
     defaultValues: { rating: 0, comment: "", crop_id: "" },
     mode: "onTouched",
   });
@@ -31,7 +31,7 @@ function FeedbackDialog({ open, title, subtitle, initialValues, cropOptions, loa
     }
   }, [open, initialValues, reset]);
 
-  const rating = watch("rating");
+  const rating = useWatch({ control, name: "rating" });
 
   return (
     <Dialog open={open} onClose={loading ? undefined : onClose} fullWidth maxWidth="sm">

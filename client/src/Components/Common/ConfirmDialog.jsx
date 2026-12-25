@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Button,
   CircularProgress,
@@ -10,8 +10,8 @@ import {
   TextField,
 } from "@mui/material";
 
-function ConfirmDialog({
-  open,
+// Mounted only while the dialog is open, so its state resets every time
+function ConfirmDialogBody({
   title = "Are you sure?",
   message,
   confirmText = "Confirm",
@@ -27,13 +27,6 @@ function ConfirmDialog({
   const [reason, setReason] = useState("");
   const [touched, setTouched] = useState(false);
 
-  useEffect(() => {
-    if (open) {
-      setReason("");
-      setTouched(false);
-    }
-  }, [open]);
-
   const reasonError = requireReason && reason.trim().length < reasonMinLength;
 
   const handleConfirm = () => {
@@ -47,7 +40,7 @@ function ConfirmDialog({
   };
 
   return (
-    <Dialog open={open} onClose={loading ? undefined : onClose} fullWidth maxWidth="xs">
+    <>
       <DialogTitle fontWeight={800}>{title}</DialogTitle>
       <DialogContent>
         {message && <DialogContentText sx={{ mb: requireReason ? 2 : 0 }}>{message}</DialogContentText>}
@@ -81,6 +74,14 @@ function ConfirmDialog({
           {confirmText}
         </Button>
       </DialogActions>
+    </>
+  );
+}
+
+function ConfirmDialog({ open, ...props }) {
+  return (
+    <Dialog open={open} onClose={props.loading ? undefined : props.onClose} fullWidth maxWidth="xs">
+      <ConfirmDialogBody {...props} />
     </Dialog>
   );
 }

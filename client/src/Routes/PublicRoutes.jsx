@@ -1,17 +1,19 @@
 import { Route } from "react-router-dom";
 import LandingPage from "../Pages/LandingPage/LandingPage.jsx";
-import Home from "../Pages/Home/Home.jsx";
-import About from "../Pages/About/About.jsx";
-import Services from "../Pages/Services/Services.jsx";
-import CropGuide from "../Pages/CropGuide/CropGuide.jsx";
-import CropDetails from "../Pages/CropDetails/CropDetails.jsx";
-import Register from "../Components/Auth/Register.jsx";
-import Login from "../Components/Auth/Login.jsx";
 import PublicLayout from "../Components/Layouts/PublicLayout.jsx";
-import SmartFarming from "../Pages/SmartFarming/SmartFarming.jsx";
-import Contact from "../Pages/Contact/Contact.jsx";
 import GuestRoute from "./GuestRoute.jsx";
-import VerifyEmail from "../Pages/VerifyEmail/VerifyEmail.jsx";
+import {
+  About,
+  Contact,
+  CropDetails,
+  CropGuide,
+  Home,
+  Login,
+  Register,
+  Services,
+  SmartFarming,
+  VerifyEmail,
+} from "./pages";
 
 export const publicRoutes = (
   <>

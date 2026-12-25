@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { useAuthContext } from "../Context/AuthContext";
+import { useAuthContext } from "../Context/contexts";
 import LoadingState from "../Components/Common/LoadingState";
 
 function ProtectedRoute({ roles }) {

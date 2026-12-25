@@ -11,7 +11,7 @@ import ErrorState from "../../Components/Common/ErrorState";
 import DashboardPanel from "../../Components/Dashboard/DashboardPanel";
 import RecentRequestsList from "../../Components/Dashboard/RecentRequestsList";
 import { useFetch } from "../../Hooks/useFetch";
-import { useAuthContext } from "../../Context/AuthContext";
+import { useAuthContext } from "../../Context/contexts";
 import { getDashboard } from "../../api/dashboardApi";
 
 function AgronomistDashboard() {

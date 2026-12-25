@@ -1,4 +1,4 @@
-import { Alert, Link as MuiLink, Stack, Typography } from "@mui/material";
+import { Alert, Button, Link as MuiLink, Stack, Typography } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../Hooks/useAuth";
@@ -11,7 +11,7 @@ import { applyFieldErrors } from "../../utils/errors";
 
 function Login() {
   const location = useLocation();
-  const { login, loading } = useAuth();
+  const { login, loginAsDemo, loading } = useAuth();
 
   const { control, handleSubmit, setError } = useForm({
     defaultValues: { email: "", password: "" },
@@ -79,6 +79,13 @@ function Login() {
           Sign in
         </SubmitButton>
       </Stack>
+
+      <Button variant="outlined" fullWidth onClick={loginAsDemo} disabled={loading} sx={{ mt: 1.5, py: 1.25, borderRadius: 999 }}>
+        Try the demo as a farmer
+      </Button>
+      <Typography sx={{ color: "text.secondary", fontSize: 13, mt: 1, textAlign: "center" }}>
+        No account needed. The demo is view-only.
+      </Typography>
 
       <Typography sx={{ color: "text.secondary", fontSize: 14, mt: 2.5, textAlign: "center" }}>
         Didn't get the verification email?{" "}

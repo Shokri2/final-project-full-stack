@@ -91,6 +91,7 @@ api.interceptors.response.use(
 
     if (
       requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/demo") ||
       requestUrl.includes("/auth/register") ||
       requestUrl.includes("/auth/refresh")
     ) {

@@ -1,19 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import ImageUploader from "./ImageUploader";
 import SubmitButton from "../Form/SubmitButton";
 
-function AddPhotosDialog({ open, remaining, loading, onSubmit, onClose }) {
+// Mounted only while the dialog is open, so its state resets every time
+function AddPhotosDialogBody({ remaining, loading, onSubmit, onClose }) {
   const [files, setFiles] = useState([]);
 
-  useEffect(() => {
-    if (open) {
-      setFiles([]);
-    }
-  }, [open]);
-
   return (
-    <Dialog open={open} onClose={loading ? undefined : onClose} fullWidth maxWidth="sm">
+    <>
       <DialogTitle fontWeight={800}>Add photos</DialogTitle>
       <DialogContent>
         <ImageUploader files={files} onChange={setFiles} maxFiles={remaining} disabled={loading} />
@@ -33,6 +28,14 @@ function AddPhotosDialog({ open, remaining, loading, onSubmit, onClose }) {
           Upload
         </SubmitButton>
       </DialogActions>
+    </>
+  );
+}
+
+function AddPhotosDialog({ open, ...props }) {
+  return (
+    <Dialog open={open} onClose={props.loading ? undefined : props.onClose} fullWidth maxWidth="sm">
+      <AddPhotosDialogBody {...props} />
     </Dialog>
   );
 }

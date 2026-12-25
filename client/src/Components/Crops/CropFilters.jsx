@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import { Chip, FormControl, InputAdornment, InputLabel, MenuItem, Select, Stack, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import { useDebounce } from "../../Hooks/useDebounce";
+import { useSearchInput } from "../../Hooks/useSearchInput";
 
 const sortOptions = [
   { value: "name:asc", label: "Name (A–Z)" },
@@ -12,25 +11,14 @@ const sortOptions = [
 ];
 
 function CropFilters({ categories, query, onSearch, onCategory, onSort }) {
-  const [search, setSearch] = useState(query.search);
-  const debounced = useDebounce(search);
-
-  useEffect(() => {
-    setSearch(query.search);
-  }, [query.search]);
-
-  useEffect(() => {
-    if (debounced !== query.search) {
-      onSearch(debounced.trim());
-    }
-  }, [debounced]);
+  const [search, handleSearch] = useSearchInput(query.search, onSearch);
 
   return (
     <Stack spacing={2} sx={{ mb: 4 }}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <TextField
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={handleSearch}
           placeholder="Search crops by name..."
           fullWidth
           slotProps={{

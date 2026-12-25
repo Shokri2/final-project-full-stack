@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
-import { useAuthContext } from "../Context/AuthContext";
-import { loginRequest, logoutRequest, registerRequest } from "../api/authApi";
+import { useAuthContext } from "../Context/contexts";
+import { demoLoginRequest, loginRequest, logoutRequest, registerRequest } from "../api/authApi";
 import { getErrorCode, getErrorMessage } from "../utils/errors";
 import { getRoleHome } from "../utils/roles";
 
@@ -12,20 +12,25 @@ export const useAuth = () => {
   const { currentUser, setCurrentUser, refreshUser, authLoading } = useAuthContext();
   const [loading, setLoading] = useState(false);
 
+  const startSession = (res) => {
+    const user = res.data.user;
+
+    localStorage.setItem("accessToken", res.data.accessTokens);
+    setCurrentUser(user);
+
+    toast.success(res.data.message || "Login successful!");
+
+    const from = location.state?.from?.pathname;
+    navigate(from && from !== "/login" ? from : getRoleHome(user), { replace: true });
+  };
+
   const login = async (userData) => {
     try {
       setLoading(true);
 
       const res = await loginRequest(userData);
-      const user = res.data.user;
 
-      localStorage.setItem("accessToken", res.data.accessTokens);
-      setCurrentUser(user);
-
-      toast.success(res.data.message || "Login successful!");
-
-      const from = location.state?.from?.pathname;
-      navigate(from && from !== "/login" ? from : getRoleHome(user), { replace: true });
+      startSession(res);
 
       return { ok: true };
     } catch (error) {
@@ -37,6 +42,17 @@ export const useAuth = () => {
 
       toast.error(getErrorMessage(error, "Login failed. Please check your credentials."));
       return { ok: false, error };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loginAsDemo = async () => {
+    try {
+      setLoading(true);
+      startSession(await demoLoginRequest());
+    } catch (error) {
+      toast.error(getErrorMessage(error, "The demo is not available right now."));
     } finally {
       setLoading(false);
     }
@@ -74,6 +90,7 @@ export const useAuth = () => {
 
   return {
     login,
+    loginAsDemo,
     register,
     logout,
     refreshUser,

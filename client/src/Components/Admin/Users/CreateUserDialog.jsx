@@ -1,18 +1,18 @@
 import { useEffect } from "react";
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import FormTextField from "../../Form/FormTextField";
 import FormPasswordField from "../../Form/FormPasswordField";
 import FormSelect from "../../Form/FormSelect";
 import SubmitButton from "../../Form/SubmitButton";
 import { emailRules, lengthRules, passwordRules, phoneRules } from "../../Form/rules";
-import { ROLE_OPTIONS } from "./userColumns";
+import { ROLE_OPTIONS } from "../../../utils/roles";
 
 const empty = { name: "", email: "", phone: "", password: "", role: "user", specialties: [] };
 
 function CreateUserDialog({ open, categoryOptions, loading, onSubmit, onClose, setErrorRef }) {
-  const { control, handleSubmit, reset, watch, setError } = useForm({ defaultValues: empty, mode: "onTouched" });
-  const role = watch("role");
+  const { control, handleSubmit, reset, setError } = useForm({ defaultValues: empty, mode: "onTouched" });
+  const role = useWatch({ control, name: "role" });
 
   useEffect(() => {
     if (open) {

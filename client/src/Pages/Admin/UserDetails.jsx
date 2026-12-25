@@ -17,7 +17,7 @@ import EditUserDialog from "../../Components/Admin/Users/EditUserDialog";
 import { useFetch } from "../../Hooks/useFetch";
 import { useAsyncAction } from "../../Hooks/useAsyncAction";
 import { useCategoryOptions } from "../../Hooks/useCategoryOptions";
-import { useAuthContext } from "../../Context/AuthContext";
+import { useAuthContext } from "../../Context/contexts";
 import { deleteUser, getUser, updateSpecialties, updateUser, updateUserRole, updateUserStatus } from "../../api/usersApi";
 
 function ActionRow({ title, description, children }) {
