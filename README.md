@@ -16,6 +16,7 @@ _Hosted on Render's free tier, so the backend sleeps when idle: the first load c
 - [User roles](#user-roles)
 - [Main features](#main-features)
 - [Consultation workflow](#consultation-workflow)
+- [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Database](#database)
@@ -70,6 +71,38 @@ pending ──(admin assigns)──▶ assigned ──(agronomist starts)──�
 3. The agronomist starts working (**in_progress**) and sends an answer (**answered**).
 4. The farmer reads the answer, closes the request (**closed**) and can leave a review.
 5. Every transition is validated (role, ownership, current status), runs inside a **database transaction with a row lock**, and is written to `request_status_history` and `activity_logs`. Dashboards update automatically.
+
+## Screenshots
+
+**Public site**
+
+| | |
+|---|---|
+| ![Home page](docs/screenshots/home.webp) | ![Crop guide](docs/screenshots/crop-guide.webp) |
+| Home page | Crop guide |
+| ![Sign in](docs/screenshots/login.webp) | ![Profile page](docs/screenshots/profile.webp) |
+| Sign in | Profile page |
+
+**Farmer**
+
+| | |
+|---|---|
+| ![Farmer dashboard](docs/screenshots/farmer-dashboard.webp) | ![Answered request](docs/screenshots/farmer-request.webp) |
+| Farmer dashboard | Answered request |
+
+**Agronomist**
+
+| | |
+|---|---|
+| ![Agronomist dashboard](docs/screenshots/agronomist-dashboard.webp) | ![Request in progress](docs/screenshots/agronomist-request.webp) |
+| Agronomist dashboard | Request in progress |
+
+**Admin**
+
+| | |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.webp) | ![Consultation requests](docs/screenshots/admin-requests.webp) |
+| Admin dashboard | Consultation requests |
 
 ## Tech stack
 
