@@ -1,5 +1,5 @@
 import { IconButton, Tooltip } from "@mui/material";
-import { useThemeMode } from "../../Context/ThemeContext.jsx";
+import { useThemeMode } from "../../Context/contexts";
 
 export default function ThemeToggle() {
   const { mode, toggleTheme } = useThemeMode();

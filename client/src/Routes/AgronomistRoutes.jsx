@@ -1,12 +1,14 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AgronomistLayout from "../Components/Agronomist/AgronomistLayout.jsx";
-import AgronomistDashboard from "../Pages/Agronomist/AgronomistDashboard.jsx";
-import AssignedRequests from "../Pages/Agronomist/AssignedRequests.jsx";
-import AgronomistRequestDetails from "../Pages/Agronomist/AgronomistRequestDetails.jsx";
-import FeedbackModeration from "../Pages/Moderation/FeedbackModeration.jsx";
-import Profile from "../Pages/Profile/Profile.jsx";
-import ChangePassword from "../Pages/ChangePassword/ChangePassword.jsx";
+import {
+  AgronomistDashboard,
+  AgronomistRequestDetails,
+  AssignedRequests,
+  ChangePassword,
+  FeedbackModeration,
+  Profile,
+} from "./pages";
 
 export const agronomistRoutes = (
   <Route element={<ProtectedRoute roles={["agronomist"]} />}>

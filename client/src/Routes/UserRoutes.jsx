@@ -1,15 +1,17 @@
 import { Navigate, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import UserLayout from "../Components/User/UserLayout.jsx";
-import UserDashboard from "../Pages/User/UserDashboard.jsx";
-import UserCrops from "../Pages/User/UserCrops.jsx";
-import UserCropDetails from "../Pages/User/UserCropDetails.jsx";
-import MyRequests from "../Pages/User/MyRequests.jsx";
-import NewRequest from "../Pages/User/NewRequest.jsx";
-import UserRequestDetails from "../Pages/User/UserRequestDetails.jsx";
-import MyFeedback from "../Pages/User/MyFeedback.jsx";
-import Profile from "../Pages/Profile/Profile.jsx";
-import ChangePassword from "../Pages/ChangePassword/ChangePassword.jsx";
+import {
+  ChangePassword,
+  MyFeedback,
+  MyRequests,
+  NewRequest,
+  Profile,
+  UserCropDetails,
+  UserCrops,
+  UserDashboard,
+  UserRequestDetails,
+} from "./pages";
 
 export const userRoutes = (
   <Route element={<ProtectedRoute roles={["user"]} />}>

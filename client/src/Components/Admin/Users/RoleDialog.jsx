@@ -1,26 +1,19 @@
-import { useEffect } from "react";
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import FormSelect from "../../Form/FormSelect";
 import SubmitButton from "../../Form/SubmitButton";
-import { ROLE_OPTIONS } from "./userColumns";
+import { ROLE_OPTIONS } from "../../../utils/roles";
 
-function RoleDialog({ open, user, categoryOptions, specialtiesOnly, loading, onSubmit, onClose }) {
+// Mounted only while the dialog is open, so the form always starts from the current user
+function RoleForm({ user, categoryOptions, specialtiesOnly, loading, onSubmit, onClose }) {
   const defaults = {
     role: user.role,
     specialties: (user.specialties ?? []).map((specialty) => specialty.id),
   };
-  const { control, handleSubmit, reset, watch } = useForm({ defaultValues: defaults });
-  const role = watch("role");
-
-  useEffect(() => {
-    if (open) {
-      reset(defaults);
-    }
-  }, [open, user]);
+  const { control, handleSubmit } = useForm({ defaultValues: defaults });
+  const role = useWatch({ control, name: "role" });
 
   return (
-    <Dialog open={open} onClose={loading ? undefined : onClose} fullWidth maxWidth="xs">
       <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogTitle fontWeight={800}>{specialtiesOnly ? "Edit specialties" : `Change role of ${user.name}`}</DialogTitle>
         <DialogContent>
@@ -52,6 +45,13 @@ function RoleDialog({ open, user, categoryOptions, specialtiesOnly, loading, onS
           </SubmitButton>
         </DialogActions>
       </Box>
+  );
+}
+
+function RoleDialog({ open, ...props }) {
+  return (
+    <Dialog open={open} onClose={props.loading ? undefined : props.onClose} fullWidth maxWidth="xs">
+      <RoleForm {...props} />
     </Dialog>
   );
 }

@@ -1,6 +1,6 @@
 import { Link as MuiLink, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useAuth } from "../../Hooks/useAuth";
 import AuthLayout from "./AuthLayout";
 import FormTextField from "../Form/FormTextField";
@@ -13,12 +13,12 @@ import { applyFieldErrors } from "../../utils/errors";
 function Register() {
   const { register, loading } = useAuth();
 
-  const { control, handleSubmit, setError, watch } = useForm({
+  const { control, handleSubmit, setError } = useForm({
     defaultValues: { name: "", email: "", phone: "", password: "", confirmPassword: "" },
     mode: "onTouched",
   });
 
-  const password = watch("password");
+  const password = useWatch({ control, name: "password" });
 
   const onSubmit = async (values) => {
     const result = await register({

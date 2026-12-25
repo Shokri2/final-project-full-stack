@@ -1,10 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { SESSION_EXPIRED_EVENT } from "../api";
 import { getCurrentUser } from "../api/authApi";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./contexts";
 
 const readSavedUser = () => {
   try {
@@ -38,15 +37,16 @@ export function AuthProvider({ children }) {
   }, [setCurrentUser]);
 
   useEffect(() => {
+    // Without a token, authLoading already starts as false
     if (!localStorage.getItem("accessToken")) {
-      setAuthLoading(false);
       return;
     }
 
-    refreshUser()
+    getCurrentUser()
+      .then((response) => setCurrentUser(response.data.user))
       .catch(() => setCurrentUser(null))
       .finally(() => setAuthLoading(false));
-  }, [refreshUser, setCurrentUser]);
+  }, [setCurrentUser]);
 
   useEffect(() => {
     const handleExpired = () => {
@@ -66,14 +66,4 @@ export function AuthProvider({ children }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuthContext() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuthContext must be used inside AuthProvider");
-  }
-
-  return context;
 }

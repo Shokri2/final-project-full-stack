@@ -1,18 +1,8 @@
 import { Avatar, Box, Chip, Stack, Typography } from "@mui/material";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { assetUrl } from "../../../api";
-import { ROLE_LABELS } from "../../../utils/roles";
 import { formatDate, timeAgo } from "../../../utils/format";
-
-const roleColors = { admin: "secondary", agronomist: "info", user: "default" };
-
-export const ROLE_OPTIONS = [
-  { value: "user", label: "Farmer" },
-  { value: "agronomist", label: "Agronomist" },
-  { value: "admin", label: "Admin" },
-];
-
-export const RoleChip = ({ role }) => <Chip size="small" label={ROLE_LABELS[role]} color={roleColors[role]} />;
+import RoleChip from "./RoleChip";
 
 export const userColumns = [
   {

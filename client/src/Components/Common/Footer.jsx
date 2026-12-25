@@ -9,15 +9,12 @@ import {
 } from "@mui/material";
 
 import { Link as RouterLink } from "react-router-dom";
-import AgricultureIcon from "@mui/icons-material/Agriculture";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import EmailIcon from "@mui/icons-material/Email";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   const linkStyle = {
     color: "#D1DED5",
     textDecoration: "none",

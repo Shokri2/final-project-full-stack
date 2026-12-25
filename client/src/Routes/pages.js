@@ -1,0 +1,36 @@
+import { lazy } from "react";
+
+// Each page is downloaded only when it is opened
+export const Home = lazy(() => import("../Pages/Home/Home.jsx"));
+export const About = lazy(() => import("../Pages/About/About.jsx"));
+export const Services = lazy(() => import("../Pages/Services/Services.jsx"));
+export const CropGuide = lazy(() => import("../Pages/CropGuide/CropGuide.jsx"));
+export const CropDetails = lazy(() => import("../Pages/CropDetails/CropDetails.jsx"));
+export const Register = lazy(() => import("../Components/Auth/Register.jsx"));
+export const Login = lazy(() => import("../Components/Auth/Login.jsx"));
+export const SmartFarming = lazy(() => import("../Pages/SmartFarming/SmartFarming.jsx"));
+export const Contact = lazy(() => import("../Pages/Contact/Contact.jsx"));
+export const VerifyEmail = lazy(() => import("../Pages/VerifyEmail/VerifyEmail.jsx"));
+export const UserDashboard = lazy(() => import("../Pages/User/UserDashboard.jsx"));
+export const UserCrops = lazy(() => import("../Pages/User/UserCrops.jsx"));
+export const UserCropDetails = lazy(() => import("../Pages/User/UserCropDetails.jsx"));
+export const MyRequests = lazy(() => import("../Pages/User/MyRequests.jsx"));
+export const NewRequest = lazy(() => import("../Pages/User/NewRequest.jsx"));
+export const UserRequestDetails = lazy(() => import("../Pages/User/UserRequestDetails.jsx"));
+export const MyFeedback = lazy(() => import("../Pages/User/MyFeedback.jsx"));
+export const Profile = lazy(() => import("../Pages/Profile/Profile.jsx"));
+export const ChangePassword = lazy(() => import("../Pages/ChangePassword/ChangePassword.jsx"));
+export const AgronomistDashboard = lazy(() => import("../Pages/Agronomist/AgronomistDashboard.jsx"));
+export const AssignedRequests = lazy(() => import("../Pages/Agronomist/AssignedRequests.jsx"));
+export const AgronomistRequestDetails = lazy(() => import("../Pages/Agronomist/AgronomistRequestDetails.jsx"));
+export const FeedbackModeration = lazy(() => import("../Pages/Moderation/FeedbackModeration.jsx"));
+export const AdminDashboard = lazy(() => import("../Pages/Admin/AdminDashboard.jsx"));
+export const AdminRequests = lazy(() => import("../Pages/Admin/AdminRequests.jsx"));
+export const AdminRequestDetails = lazy(() => import("../Pages/Admin/AdminRequestDetails.jsx"));
+export const UsersList = lazy(() => import("../Pages/Admin/UsersList.jsx"));
+export const UserDetails = lazy(() => import("../Pages/Admin/UserDetails.jsx"));
+export const CategoriesPage = lazy(() => import("../Pages/Admin/CategoriesPage.jsx"));
+export const CropsAdmin = lazy(() => import("../Pages/Admin/CropsAdmin.jsx"));
+export const CropEditor = lazy(() => import("../Pages/Admin/CropEditor.jsx"));
+export const ContactMessages = lazy(() => import("../Pages/Admin/ContactMessages.jsx"));
+export const ActivityLog = lazy(() => import("../Pages/Admin/ActivityLog.jsx"));

@@ -1,5 +1,5 @@
 import { Box, Card, Grid, Stack, Typography } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import RadioButtonUncheckedRoundedIcon from "@mui/icons-material/RadioButtonUncheckedRounded";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
@@ -35,14 +35,14 @@ function Requirement({ met, children }) {
 function ChangePassword() {
   const { run, pending } = useAsyncAction();
 
-  const { control, handleSubmit, watch, reset, setError } = useForm({
+  const { control, handleSubmit, reset, setError } = useForm({
     defaultValues: emptyForm,
     mode: "onTouched",
   });
 
-  const currentPassword = watch("currentPassword");
-  const newPassword = watch("newPassword");
-  const confirmPassword = watch("confirmPassword");
+  const currentPassword = useWatch({ control, name: "currentPassword" });
+  const newPassword = useWatch({ control, name: "newPassword" });
+  const confirmPassword = useWatch({ control, name: "confirmPassword" });
 
   const checks = [
     { label: "At least 8 characters", met: newPassword.length >= 8 },

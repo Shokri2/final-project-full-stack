@@ -1,19 +1,8 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { buildTheme } from "./theme";
-
-const ThemeModeContext = createContext(null);
-
-export const useThemeMode = () => {
-  const context = useContext(ThemeModeContext);
-
-  if (!context) {
-    throw new Error("useThemeMode must be used inside ThemeModeProvider");
-  }
-
-  return context;
-};
+import { ThemeModeContext } from "./contexts";
 
 export function ThemeModeProvider({ children }) {
   const [mode, setMode] = useState(() => {

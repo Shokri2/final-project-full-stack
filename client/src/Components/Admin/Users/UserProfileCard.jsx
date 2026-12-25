@@ -1,6 +1,6 @@
 import { Avatar, Box, Chip, Divider, Paper, Stack, Typography } from "@mui/material";
 import { assetUrl } from "../../../api";
-import { RoleChip } from "./userColumns";
+import RoleChip from "./RoleChip";
 import { formatDate, formatDateTime } from "../../../utils/format";
 
 function Row({ label, value }) {

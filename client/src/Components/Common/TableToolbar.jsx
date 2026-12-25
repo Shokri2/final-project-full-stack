@@ -1,22 +1,10 @@
-import { useEffect, useState } from "react";
 import { Button, InputAdornment, Paper, Stack, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import FilterAltOffOutlinedIcon from "@mui/icons-material/FilterAltOffOutlined";
-import { useDebounce } from "../../Hooks/useDebounce";
+import { useSearchInput } from "../../Hooks/useSearchInput";
 
 function TableToolbar({ search = "", onSearch, placeholder = "Search...", children, onReset, showReset }) {
-  const [value, setValue] = useState(search);
-  const debounced = useDebounce(value);
-
-  useEffect(() => {
-    setValue(search);
-  }, [search]);
-
-  useEffect(() => {
-    if (debounced !== search) {
-      onSearch(debounced.trim());
-    }
-  }, [debounced]);
+  const [value, handleChange] = useSearchInput(search, onSearch);
 
   return (
     <Paper elevation={0} sx={{ p: 2, mb: 2, border: 1, borderColor: "divider", borderRadius: 3 }}>
@@ -24,7 +12,7 @@ function TableToolbar({ search = "", onSearch, placeholder = "Search...", childr
         <TextField
           size="small"
           value={value}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={handleChange}
           placeholder={placeholder}
           sx={{ flex: 1, minWidth: { md: 240 } }}
           slotProps={{

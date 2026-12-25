@@ -52,6 +52,14 @@ export const authenticate = async (req, res, next) => {
     });
   }
 
+  if (payload.demo && !["GET", "HEAD"].includes(req.method)) {
+    return res.status(403).json({
+      success: false,
+      message: "The demo is view-only. Create an account to make changes.",
+      code: "DEMO_READ_ONLY",
+    });
+  }
+
   try {
     const result = await pool.query(
       `SELECT id, name, email, role, is_active

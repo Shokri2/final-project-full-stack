@@ -2,6 +2,8 @@ import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 export const useTableQuery = ({ sort = "created_at", order = "desc", limit = 10, filters = [] } = {}) => {
+  // Callers pass a new array on every render, so compare its content instead
+  const filterKey = filters.join(",");
   const [searchParams, setSearchParams] = useSearchParams();
 
   const query = useMemo(() => {
@@ -13,12 +15,12 @@ export const useTableQuery = ({ sort = "created_at", order = "desc", limit = 10,
       order: searchParams.get("order") || order,
     };
 
-    filters.forEach((name) => {
+    filterKey.split(",").filter(Boolean).forEach((name) => {
       values[name] = searchParams.get(name) || "";
     });
 
     return values;
-  }, [searchParams, sort, order, limit, filters.join(",")]);
+  }, [searchParams, sort, order, limit, filterKey]);
 
   const update = useCallback(
     (changes, resetPage = true) => {
@@ -59,8 +61,8 @@ export const useTableQuery = ({ sort = "created_at", order = "desc", limit = 10,
   );
   const setSortOrder = useCallback((field, direction) => update({ sort: field, order: direction }), [update]);
   const resetFilters = useCallback(
-    () => update(Object.fromEntries(["search", ...filters].map((name) => [name, ""]))),
-    [update, filters.join(",")],
+    () => update(Object.fromEntries(["search", ...filterKey.split(",").filter(Boolean)].map((name) => [name, ""]))),
+    [update, filterKey],
   );
 
   return { query, setPage, setLimit, setSearch, setFilter, setSort, setSortOrder, resetFilters };

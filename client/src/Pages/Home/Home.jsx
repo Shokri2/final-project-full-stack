@@ -4,43 +4,15 @@ import {
   Container,
   Typography,
   Button,
-  Grid,
-  Card,
-  CardContent,
   Stack,
 } from "@mui/material";
 
 import { useNavigate } from "react-router-dom";
 
-import AgricultureIcon from "@mui/icons-material/Agriculture";
-import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
-import WaterDropOutlinedIcon from "@mui/icons-material/WaterDropOutlined";
-import SensorsOutlinedIcon from "@mui/icons-material/SensorsOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 function Home() {
   const navigate = useNavigate();
-
-  const features = [
-    {
-      icon: <SpaOutlinedIcon sx={{ fontSize: 36 }} />,
-      title: "Plant Management",
-      description:
-        "Keep your plants organized and access crop information from one place.",
-    },
-    {
-      icon: <WaterDropOutlinedIcon sx={{ fontSize: 36 }} />,
-      title: "Smart Irrigation",
-      description:
-        "Manage irrigation efficiently and help reduce unnecessary water consumption.",
-    },
-    {
-      icon: <SensorsOutlinedIcon sx={{ fontSize: 36 }} />,
-      title: "Crop Monitoring",
-      description:
-        "Explore crop monitoring tools and information from connected agricultural devices.",
-    },
-  ];
 
   return (
     <Box

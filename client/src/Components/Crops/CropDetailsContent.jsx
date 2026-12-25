@@ -9,7 +9,7 @@ import CropReviews from "./CropReviews";
 import LoadingState from "../Common/LoadingState";
 import ErrorState from "../Common/ErrorState";
 import { useFetch } from "../../Hooks/useFetch";
-import { useAuthContext } from "../../Context/AuthContext";
+import { useAuthContext } from "../../Context/contexts";
 import { getCropDetails } from "../../api/cropsApi";
 
 function Section({ title, subtitle, children }) {

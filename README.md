@@ -5,6 +5,7 @@
 Farmers browse a guide of crops (ideal conditions and every growth stage), and when something goes wrong they submit a consultation request with photos. The request is assigned to an agronomist who specialises in that crop's category, who answers it inside the platform. Every step is tracked, and farmers can review the advice they received.
 
 **Live demo:** https://al-hasad-gate.onrender.com  
+_Press "Try the demo as a farmer" on the sign-in page: no account needed, view-only._  
 _Hosted on Render's free tier, so the backend sleeps when idle: the first load can take up to a minute._
 
 ![AL-HASAD GATE home page](docs/al-hasad-home.avif)
@@ -111,6 +112,7 @@ pending ──(admin assigns)──▶ assigned ──(agronomist starts)──�
 | Frontend | React 19, React Router (nested routes + `Outlet` layouts), **Material UI**, Axios (interceptors for token refresh), Context API, React Hook Form, react-hot-toast, Vite |
 | Backend | Node.js, Express 5, MVC, JWT (access + refresh), bcrypt, Joi, Multer, Helmet, express-rate-limit, Nodemailer |
 | Database | PostgreSQL (pgAdmin), node-pg-migrate migrations, seed scripts, parameterized SQL with `pg` |
+| Testing | node:test and Supertest against a real PostgreSQL database, ESLint, GitHub Actions |
 | Tools | Git & GitHub, Postman, environment variables |
 
 ## Project structure
@@ -403,12 +405,13 @@ The app runs on `http://localhost:5173`. `VITE_API_URL` points to the API (defau
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the API with nodemon |
+| `npm test` | Run the API tests. Needs `TEST_DATABASE_URL`, an empty database whose name contains "test" (it is wiped) |
 | `npm run migrate:up` / `migrate:down` | Apply / roll back migrations |
 | `npm run db:seed` | Insert test data (safe to run again, never deletes data) |
 | `npm run create:admin` | Create or update an admin from the `ADMIN_*` variables |
 
 ## Test accounts
-After `npm run db:seed`, all accounts use the password from `SEED_PASSWORD` in `server/.env.example`.
+For local development. After `npm run db:seed`, all accounts use the `SEED_PASSWORD` you set in `server/.env`. On the live site, use the "Try the demo" button on the sign-in page instead.
 
 | Role | Email | Notes |
 |---|---|---|

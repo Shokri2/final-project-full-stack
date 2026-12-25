@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Alert,
   Button,
@@ -19,27 +19,18 @@ import SubmitButton from "../Form/SubmitButton";
 import { useFetch } from "../../Hooks/useFetch";
 import { getEligibleAgronomists } from "../../api/requestsApi";
 
-function AssignDialog({ open, request, loading, onSubmit, onClose }) {
+// Mounted only while the dialog is open, so its state resets every time
+function AssignDialogBody({ request, loading, onSubmit, onClose }) {
   const [selected, setSelected] = useState(null);
   const [note, setNote] = useState("");
-  const fetchAgronomists = useCallback(
-    () => (open ? getEligibleAgronomists(request.id) : Promise.resolve({ data: { agronomists: [] } })),
-    [open, request.id],
-  );
+  const fetchAgronomists = useCallback(() => getEligibleAgronomists(request.id), [request.id]);
   const { data, loading: listLoading } = useFetch(fetchAgronomists, [fetchAgronomists]);
-
-  useEffect(() => {
-    if (open) {
-      setSelected(null);
-      setNote("");
-    }
-  }, [open]);
 
   const agronomists = data?.agronomists ?? [];
   const isReassign = Boolean(request.agronomist);
 
   return (
-    <Dialog open={open} onClose={loading ? undefined : onClose} fullWidth maxWidth="sm">
+    <>
       <DialogTitle fontWeight={800}>{isReassign ? "Reassign request" : "Assign an agronomist"}</DialogTitle>
       <DialogContent>
         <Alert severity="info" sx={{ mb: 2 }}>
@@ -101,6 +92,14 @@ function AssignDialog({ open, request, loading, onSubmit, onClose }) {
           {isReassign ? "Reassign" : "Assign"}
         </SubmitButton>
       </DialogActions>
+    </>
+  );
+}
+
+function AssignDialog({ open, ...props }) {
+  return (
+    <Dialog open={open} onClose={props.loading ? undefined : props.onClose} fullWidth maxWidth="sm">
+      <AssignDialogBody {...props} />
     </Dialog>
   );
 }
